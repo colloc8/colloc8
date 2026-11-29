@@ -4,10 +4,10 @@
  * root of this project in the file: license.md
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Custom
-import '../../../layout/widgets/app_menu_item.dart';
+import 'package:core/layout/widgets/app_menu_item.dart';
 
 class AiMenuItem extends StatelessWidget {
   final Map<String, dynamic> labels;

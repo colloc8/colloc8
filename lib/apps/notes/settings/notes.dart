@@ -4,13 +4,13 @@
  * root of this project in the file: license.md
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
 
 // Custom code
-import '../../../registry/app.dart';
-import '../../../registry/configuration.dart';
-import '../../../layout/widgets/app_directory_tile.dart';
+import 'package:core/registry/app.dart';
+import 'package:core/registry/configuration.dart';
+import 'package:core/layout/widgets/app_directory_tile.dart';
 
 class Notes extends StatefulWidget {
   const Notes({super.key});

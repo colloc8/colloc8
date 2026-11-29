@@ -4,10 +4,10 @@
  * root of this project in the file: license.md
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Custom
-import '../../../registry/app.dart'; 
+import 'package:core/registry/app.dart'; 
 
 class Calender extends StatefulWidget {
   const Calender({super.key});

@@ -8,7 +8,15 @@ environment:
   sdk: ^3.10.4
 
 
+workspace:
+  - packages/core
+  - packages/corp
+
 dependencies:
+  core:
+    path: packages/core
+  corp:
+    path: packages/corp
   flutter:
     sdk: flutter
   archive: any  
@@ -42,6 +50,7 @@ dependencies:
   md_editor: 
    git:
     url: https://github.com/purencool/flutter_md_editor.git
+  material_ui: ^1.11.1
   # webview_cef: any
   # git:
   #  url: https://github.com/purencool/webview_cef.git  

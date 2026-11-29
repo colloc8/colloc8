@@ -5,7 +5,7 @@
  */
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:client/core/network/pipe_proxy.dart';
+import 'package:core/core/network/pipe_proxy.dart';
 
 void main() {
   group('SovereignPipeProxy - Clinical Scrubbing Tests', () {

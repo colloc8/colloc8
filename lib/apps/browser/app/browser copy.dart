@@ -9,7 +9,7 @@
 // //import 'package:webview_cef/src/webview_inject_user_script.dart';
 
 // // Custom
-// import '../../../registry/app.dart';
+// import 'package:core/registry/app.dart';
 
 // class Browser extends StatefulWidget {
 //   const Browser({super.key});

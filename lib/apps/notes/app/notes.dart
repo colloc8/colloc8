@@ -5,14 +5,14 @@
  */
 
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Custom & BLoC
 import './bloc/notes_bloc.dart';
-import '../../../registry/app.dart'; 
-import '../../../layout/widgets/tree_sidebar/app_file_tree_sidebar.dart';
-import '../../../layout/widgets/app_content_area.dart';
+import 'package:core/registry/app.dart'; 
+import 'package:core/layout/widgets/tree_sidebar/app_file_tree_sidebar.dart';
+import 'package:core/layout/widgets/app_content_area.dart';
 
 class Notes extends StatefulWidget {
   const Notes({super.key});

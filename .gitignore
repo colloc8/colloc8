@@ -137,3 +137,7 @@ windows
 windows/*
 build/
 build/*
+
+packages/corp/
+packages/corp/*
+i.sh

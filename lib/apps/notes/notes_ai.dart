@@ -5,7 +5,7 @@
  */
 
 import 'dart:io';
-import '../../core/interfaces/ai_app_interface.dart';
+import 'package:core/core/interfaces/ai_app_interface.dart';
 
 class NotesAi implements AiAppInterface {
   List<String> _files = [];
