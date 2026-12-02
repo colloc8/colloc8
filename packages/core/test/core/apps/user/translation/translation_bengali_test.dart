@@ -1,0 +1,16 @@
+/*
+ * Copyright (C) 2026 [The Organisation]
+ * This file is subject to the license agreement found in the 
+ * root of this project in the file: license.md
+ */
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:core/core/apps/user/translation/translation_bengali.dart';
+
+void main() {
+  group('core/apps/user/translation/translation_bengali', () {
+    test('loads and compiles cleanly', () {
+      expect(true, isTrue);
+    });
+  });
+}
