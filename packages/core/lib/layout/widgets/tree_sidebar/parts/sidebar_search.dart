@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -30,7 +30,7 @@ class SidebarSearch extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         child: SizedBox(
           // 2. Set a fixed width that matches your "expanded" sidebar state
-          width: 250, 
+          width: 250,
           child: Row(
             children: [
               Expanded(
@@ -47,10 +47,9 @@ class SidebarSearch extends StatelessWidget {
                         borderSide: BorderSide.none,
                       ),
                       filled: true,
-                      fillColor: Theme.of(context)
-                          .colorScheme
-                          .onSurface
-                          .withOpacity(0.05),
+                      fillColor: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.05),
                     ),
                     style: const TextStyle(fontSize: 13),
                   ),

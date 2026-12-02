@@ -1,17 +1,16 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
-import 'package:material_ui/material_ui.dart';
 import 'dart:convert';
+import 'package:material_ui/material_ui.dart';
 
 // Custom Code
-import '../../../../registry/configuration.dart'; 
-import '../../../../registry/app.dart'; 
+import '../../../../registry/configuration.dart';
+import '../../../../registry/app.dart';
 import '../theme/developer.dart';
-
 
 class Developer extends StatefulWidget {
   const Developer({super.key});
@@ -41,7 +40,7 @@ class _DeveloperState extends State<Developer> {
     setState(() {
       _searchResults = configManager.search(
         config.all,
-        _pathController.text.trim(),  
+        _pathController.text.trim(),
       );
     });
   }
@@ -52,11 +51,7 @@ class _DeveloperState extends State<Developer> {
     if (type.isEmpty || name.isEmpty) return;
 
     setState(() {
-      _searchResults = configManager.filter(
-        config.all,
-        type,
-        name,
-      );
+      _searchResults = configManager.filter(config.all, type, name);
     });
   }
 
@@ -75,7 +70,10 @@ class _DeveloperState extends State<Developer> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSubHeader(labels['developer']?['search_path'] ?? "", developerTheme),
+              _buildSubHeader(
+                labels['developer']?['search_path'] ?? "",
+                developerTheme,
+              ),
               TextField(
                 controller: _pathController,
                 decoration: InputDecoration(
@@ -90,14 +88,18 @@ class _DeveloperState extends State<Developer> {
 
               const SizedBox(height: 16),
 
-              _buildSubHeader(labels['developer']?['meta_filter'] ?? "", developerTheme),
+              _buildSubHeader(
+                labels['developer']?['meta_filter'] ?? "",
+                developerTheme,
+              ),
               Row(
                 children: [
                   Expanded(
                     child: TextField(
                       controller: _typeController,
                       decoration: InputDecoration(
-                        labelText: labels['developer']?['meta_filter_type'] ?? "",
+                        labelText:
+                            labels['developer']?['meta_filter_type'] ?? "",
                         border: const OutlineInputBorder(),
                       ),
                     ),
@@ -107,7 +109,8 @@ class _DeveloperState extends State<Developer> {
                     child: TextField(
                       controller: _machineNameController,
                       decoration: InputDecoration(
-                        labelText: labels['developer']?['meta_filter_name'] ?? "",
+                        labelText:
+                            labels['developer']?['meta_filter_name'] ?? "",
                         border: const OutlineInputBorder(),
                       ),
                     ),
@@ -132,30 +135,31 @@ class _DeveloperState extends State<Developer> {
                   const Spacer(),
                   OutlinedButton.icon(
                     onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      final reloadMessage =
+                          labels['developer']?['config_system_help_text'] ??
+                          "Configuration reloaded.";
                       final profileId = config.session.id;
+
                       if (profileId == null) {
-                        if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text("No active profile found to reload.")),
-                          );
-                        }
+                        messenger.showSnackBar(
+                          const SnackBar(
+                            content: Text("No active profile found to reload."),
+                          ),
+                        );
                         return;
                       }
 
                       await configManager.updateProfile(profileId);
-                      if (mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              labels['developer']?['config_system_help_text'] ?? "Configuration reloaded.",
-                            ),
-                          ),
-                        );
-                      }
+                      if (!context.mounted) return;
+                      messenger.showSnackBar(
+                        SnackBar(content: Text(reloadMessage)),
+                      );
                     },
                     icon: const Icon(Icons.sync),
-                    label: Text(labels['developer']?['config_system_button'] ?? ""),
+                    label: Text(
+                      labels['developer']?['config_system_button'] ?? "",
+                    ),
                   ),
                 ],
               ),
@@ -176,7 +180,9 @@ class _DeveloperState extends State<Developer> {
                       _typeController.clear();
                       _machineNameController.clear();
                     }),
-                    child: Text(labels['developer']?['search_results_button'] ?? ""),
+                    child: Text(
+                      labels['developer']?['search_results_button'] ?? "",
+                    ),
                   ),
                 ],
               ),
@@ -190,17 +196,15 @@ class _DeveloperState extends State<Developer> {
                         style: developerTheme?.emptyTextStyle,
                       )
                     : SelectableText(
-                        const JsonEncoder.withIndent('  ').convert(_searchResults),
+                        const JsonEncoder.withIndent(
+                          '  ',
+                        ).convert(_searchResults),
                         style: developerTheme?.codeStyle,
-                    
                       ),
               ),
 
               const SizedBox(height: 16),
-              Text(
-                labels['developer']?['raw_config'] ?? "",
-
-              ),
+              Text(labels['developer']?['raw_config'] ?? ""),
               Text(
                 config.toJsonString(),
                 maxLines: 3,
@@ -216,10 +220,7 @@ class _DeveloperState extends State<Developer> {
   Widget _buildSubHeader(String text, DeveloperThemeExtension? theme) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8.0),
-      child: Text(
-        text,
-        style: theme?.subHeaderStyle,
-      ),
+      child: Text(text, style: theme?.subHeaderStyle),
     );
   }
 }

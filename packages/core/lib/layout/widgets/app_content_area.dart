@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -83,8 +83,9 @@ class _AppContentAreaState extends State<AppContentArea> {
   }
 
   void _addOrActivateSession(AppContentArea widget) {
-    final existingIndex =
-        _sessions.indexWhere((s) => s.fileKey == widget.fileKey);
+    final existingIndex = _sessions.indexWhere(
+      (s) => s.fileKey == widget.fileKey,
+    );
 
     if (existingIndex >= 0) {
       // The file is already open in a tab, just switch to it.
@@ -140,7 +141,6 @@ class _AppContentAreaState extends State<AppContentArea> {
       _activeSession.contentController.text,
     ).print();
   }
-  
 
   @override
   Widget build(BuildContext context) {
@@ -175,10 +175,10 @@ class _AppContentAreaState extends State<AppContentArea> {
           return GestureDetector(
             onTap: () {
               setState(() => _activeSessionIndex = index);
-              
+
               // Sync the session content to the parent controllers before notifying.
               // This ensures that when the parent rebuilds with the new fileKey,
-              // it passes the correct content back down, preventing the session 
+              // it passes the correct content back down, preventing the session
               // from being overwritten by old data in _addOrActivateSession.
               widget.titleController.text = session.titleController.text;
               widget.contentController.text = session.contentController.text;
@@ -190,9 +190,13 @@ class _AppContentAreaState extends State<AppContentArea> {
               }
             },
             child: Tooltip(
-              message: "tab: ${session.titleController.text.isEmpty ? "Untitled" : session.titleController.text}",
+              message:
+                  "tab: ${session.titleController.text.isEmpty ? "Untitled" : session.titleController.text}",
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 margin: const EdgeInsets.only(right: 4),
                 child: Row(
                   children: [
@@ -200,13 +204,21 @@ class _AppContentAreaState extends State<AppContentArea> {
                       session.titleController.text.isEmpty
                           ? "Untitled"
                           : session.titleController.text,
-                      style: TextStyle(fontWeight: isActive ? FontWeight.bold : FontWeight.normal),
+                      style: TextStyle(
+                        fontWeight: isActive
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                      ),
                     ),
                     if (_sessions.length > 1) ...[
                       const SizedBox(width: 8),
                       GestureDetector(
                         onTap: () => _closeSession(index),
-                        child: Icon(Icons.close, size: 14, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        child: Icon(
+                          Icons.close,
+                          size: 14,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ],
@@ -254,7 +266,7 @@ class _AppContentAreaState extends State<AppContentArea> {
           content: _activeSession.contentController.text,
           editable: true,
           onTextChanged: (text) {
-            if (text != null && _activeSession.contentController.text != text) {
+            if (_activeSession.contentController.text != text) {
               _activeSession.contentController.text = text;
               if (widget.fileKey == _activeSession.fileKey) {
                 widget.contentController.text = text;
@@ -312,27 +324,31 @@ class _AppContentAreaState extends State<AppContentArea> {
             ),
             IconButton(
               onPressed: () => setState(() => _isFullScreen = !_isFullScreen),
-              icon: Icon(_isFullScreen ? Icons.fullscreen_exit : Icons.fullscreen),
-              color: _isFullScreen ? Theme.of(context).colorScheme.primary : null,
+              icon: Icon(
+                _isFullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
+              ),
+              color: _isFullScreen
+                  ? Theme.of(context).colorScheme.primary
+                  : null,
               tooltip: _isFullScreen ? 'Exit Full Screen' : 'Full Screen',
             ),
           ],
         ),
-        Expanded(
-          child: _buildSessionView(),
-        ),
+        Expanded(child: _buildSessionView()),
         if (!_isFullScreen) ...[
           const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
                 child: AppCategoryInput(
-                    controller: _activeSession.categoryController),
+                  controller: _activeSession.categoryController,
+                ),
               ),
               const SizedBox(width: 16),
               Expanded(
                 child: AppWorkflowInput(
-                    controller: _activeSession.workflowController),
+                  controller: _activeSession.workflowController,
+                ),
               ),
             ],
           ),
@@ -360,14 +376,9 @@ class _AppContentAreaState extends State<AppContentArea> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    SizedBox(
-                      width: editorWidth,
-                      child: _buildEditor(),
-                    ),
+                    SizedBox(width: editorWidth, child: _buildEditor()),
                     const SizedBox(width: gap),
-                    Expanded(
-                      child: _buildPreview(),
-                    ),
+                    Expanded(child: _buildPreview()),
                   ],
                 ),
                 Positioned(
@@ -376,9 +387,9 @@ class _AppContentAreaState extends State<AppContentArea> {
                   child: GestureDetector(
                     onHorizontalDragUpdate: (details) {
                       setState(() {
-                        _editorRatio = (_editorRatio +
-                                (details.delta.dx / resizableWidth))
-                            .clamp(0.1, 0.9);
+                        _editorRatio =
+                            (_editorRatio + (details.delta.dx / resizableWidth))
+                                .clamp(0.1, 0.9);
                       });
                     },
                     child: Container(
@@ -442,9 +453,15 @@ class _EditorSession {
     final session = _EditorSession._(
       fileKey: fileKey,
       titleController: TextEditingController(text: widget.titleController.text),
-      contentController: TextEditingController(text: widget.contentController.text),
-      categoryController: TextEditingController(text: widget.categoryController.text),
-      workflowController: TextEditingController(text: widget.workflowController.text),
+      contentController: TextEditingController(
+        text: widget.contentController.text,
+      ),
+      categoryController: TextEditingController(
+        text: widget.categoryController.text,
+      ),
+      workflowController: TextEditingController(
+        text: widget.workflowController.text,
+      ),
     );
 
     return session;

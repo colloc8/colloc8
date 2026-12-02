@@ -6,7 +6,7 @@
 
 import 'package:core/registry/settings.dart';
 
-import 'apps/notes/settings/notes.dart';
+import '../apps/notes/settings/notes.dart';
 
 void registerClientSettings() {
   registerSettings({'notes': (context) => const Notes()});

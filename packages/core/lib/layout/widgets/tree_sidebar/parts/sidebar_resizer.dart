@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -22,13 +22,15 @@ class SidebarResizer extends StatelessWidget {
           height: 24.0,
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.surface,
-            border: Border(top: BorderSide(color: Theme.of(context).dividerColor)),
+            border: Border(
+              top: BorderSide(color: Theme.of(context).dividerColor),
+            ),
           ),
           child: Center(
             child: Icon(
               Icons.drag_indicator,
               size: 16,
-              color: Theme.of(context).iconTheme.color?.withOpacity(0.5),
+              color: Theme.of(context).iconTheme.color?.withValues(alpha: 0.5),
             ),
           ),
         ),

@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -9,17 +9,15 @@ import 'package:material_ui/material_ui.dart';
 // Custom code
 import '../../models/keybindings.dart';
 
-
-
 class KeybindingsListeners {
   /// A global key to control the main app scaffold (e.g., for opening the drawer).
   /// This instance should remain constant so the Home widget doesn't crash on rebuild.
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  
+
   final List<GlobalKey<ScaffoldState>> _keyStack = [];
 
   KeybindingsListeners() {
-    print("KeybindingsListeners initialized");
+    debugPrint("KeybindingsListeners initialized");
     Keybindings().menuToggleNotifier.addListener(() {
       // Use the active page's key if available, otherwise fallback to the Home key.
       final targetKey = _keyStack.isNotEmpty ? _keyStack.last : scaffoldKey;

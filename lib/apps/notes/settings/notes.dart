@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -21,8 +21,11 @@ class Notes extends StatefulWidget {
 
 class _DirectoriesState extends State<Notes> {
   Future<void> _pick(BuildContext context, String key) async {
-    String? path = await FilePicker.getDirectoryPath();
-    if (path != null) {
+    final Uri? uri = await FilePicker.pickDirectory();
+    if (uri != null) {
+      final String path = uri.scheme == 'file'
+          ? uri.toFilePath()
+          : uri.toString();
       await configManager.updateItem(
         type: "app",
         machineName: "app",
@@ -48,7 +51,9 @@ class _DirectoriesState extends State<Notes> {
 
     final appData = appDataList.first;
     final Map<String, dynamic> dirs =
-        appData['global']['notes']['settings']['directories'] as Map<String, dynamic>? ?? {};
+        appData['global']['notes']['settings']['directories']
+            as Map<String, dynamic>? ??
+        {};
 
     return Column(
       children: [

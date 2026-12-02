@@ -1,18 +1,18 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-//import 'package:window_manager/window_manager.dart';
-//import 'package:webview_cef/webview_cef.dart' as webview;
+// import 'package:window_manager/window_manager.dart';
+// import 'package:webview_cef/webview_cef.dart' as webview;
 
 // Your Registries
-import 'registry/app.dart'; 
+import 'package:core/registry/app.dart';
 import 'init.dart';
-import 'registry/routes.dart';
+import 'package:core/registry/routes.dart';
 
 Future<void> main() async {
   runZonedGuarded(
@@ -31,7 +31,6 @@ Future<void> main() async {
           child: MultiBlocProvider(
             providers: [
               BlocProvider<SwatBloc>(
-                // Use your world-class registry here
                 create: (context) => SwatRegistry.create(),
               ),
             ],
@@ -39,7 +38,6 @@ Future<void> main() async {
           ),
         ),
       );
-
     },
     (error, stack) {
       GlobalResources().logStackTraceError(error, stack);
@@ -65,12 +63,9 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    //  windowManager.addListener(this);
+    // windowManager.addListener(this);
     // Pre-populate with a welcome message.
     _addMessage("Hello! How can I assist you today?", isUser: false);
-    // We're listening to onWindowClose, so we should explicitly prevent the
-    // window from closing by default. We will then handle the shutdown
-    // process ourselves in the onWindowClose() method.
     // windowManager.setPreventClose(true);
   }
 
@@ -118,14 +113,12 @@ class _MyAppState extends State<MyApp> {
 
   // @override
   // Future<void> onWindowClose() async {
-  // This is the recommended place to safely close down the webview_cef
-  // subprocess, as noted in the comments within `apps/browser/app/browser.dart`.
-  //try {
-  ///  await webview.WebviewManager().quit();
-  // } catch (e) {
-  //   GlobalResources().logError('Failed to quit webview manager: $e', null);
-  // }
-  //await windowManager.destroy();
+  //   try {
+  //     await webview.WebviewManager().quit();
+  //   } catch (e) {
+  //     GlobalResources().logError('Failed to quit webview manager: $e', null);
+  //   }
+  //   await windowManager.destroy();
   // }
 
   @override
@@ -197,8 +190,9 @@ class _MyAppState extends State<MyApp> {
                         // by the TextField within the chat. Without this, the TextField
                         // would crash.
                         child: Navigator(
-                          onPopPage: (route, result) =>
-                              false, // We manage closing via state
+                          onDidRemovePage: (page) {
+                            // We manage closing via state
+                          },
                           pages: [
                             MaterialPage(
                               child: Material(
@@ -240,54 +234,43 @@ class _MyAppState extends State<MyApp> {
                           });
                         }
                       },
-                      child: const Icon(Icons.smart_toy_outlined),
+                      child: const Icon(Icons.chat),
                     ),
                   ),
 
-                // Floating Dialog on small screens
-                if (!isLargeScreen && _isAiDialogShown)
+                // Dialog (Overlay Chat for smaller screens)
+                if (_isAiDialogShown)
                   Positioned.fill(
-                    child: Container(
-                      color: Colors.black.withOpacity(0.2),
-                      child: Center(
-                        child: SizedBox(
-                          height: (MediaQuery.of(context).size.height * 0.7)
-                              .clamp(0.0, 700.0),
-                          width: (MediaQuery.of(context).size.width * 0.9)
-                              .clamp(0.0, 500.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _isAiDialogShown = false;
+                        });
+                      },
+                      child: Container(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        alignment: Alignment.center,
+                        child: GestureDetector(
+                          onTap: () {},
                           child: HeroControllerScope(
                             controller:
                                 MaterialApp.createMaterialHeroController(),
                             child: Navigator(
-                              onPopPage: (route, result) => false,
+                              onDidRemovePage: (page) {
+                                // We manage closing via state
+                              },
                               pages: [
-                                TransparentPage(
-                                  child: Theme(
-                                    data: theme,
-                                    child: Material(
-                                      elevation: 8.0,
-                                      clipBehavior: Clip.antiAlias,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          16.0,
-                                        ),
-                                        side: BorderSide(
-                                          color: Colors.grey.shade400,
-                                          width: 1.0,
-                                        ),
-                                      ),
-                                      child: AiChatDialog(
-                                        isPinned: false,
-                                        isLoading: _isAiLoading,
-                                        messages: _messages,
-                                        onSubmitted: _handleSubmitted,
-                                        onClose: () {
-                                          setState(
-                                            () => _isAiDialogShown = false,
-                                          );
-                                        },
-                                      ),
-                                    ),
+                                MaterialPage(
+                                  child: AiChatDialog(
+                                    isPinned: false,
+                                    isLoading: _isAiLoading,
+                                    messages: _messages,
+                                    onSubmitted: _handleSubmitted,
+                                    onClose: () {
+                                      setState(() {
+                                        _isAiDialogShown = false;
+                                      });
+                                    },
                                   ),
                                 ),
                               ],
@@ -306,46 +289,15 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
-/// A page that creates a non-opaque route.
-/// This is used to show a dialog-like window on top of other content
-/// without completely obscuring it, allowing a semi-transparent background
-/// to be visible.
-class TransparentPage<T> extends Page<T> {
-  const TransparentPage({
-    required this.child,
-    super.key,
-    super.name,
-    super.arguments,
-    super.restorationId,
-  });
-
-  final Widget child;
-
-  @override
-  Route<T> createRoute(BuildContext context) {
-    return PageRouteBuilder<T>(
-      settings: this,
-      opaque: false, // The key to making the background visible.
-      pageBuilder:
-          (
-            BuildContext context,
-            Animation<double> animation,
-            Animation<double> secondaryAnimation,
-          ) => child,
-    );
-  }
-}
-
-/// A page transitions builder that disables all animations.
 class NoTransitionsBuilder extends PageTransitionsBuilder {
   const NoTransitionsBuilder();
 
   @override
   Widget buildTransitions<T>(
-    PageRoute<T> route,
+    PageRoute route,
     BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
+    Animation animation,
+    Animation secondaryAnimation,
     Widget child,
   ) {
     return child;

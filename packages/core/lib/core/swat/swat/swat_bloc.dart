@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -41,8 +41,13 @@ class SwatBloc extends Bloc<SwatEvent, SwatState> {
     // Handle Directory Requests from UI
     on<OpenDirectoryRequested>((event, emit) async {
       // Resolve the path either from the event or the picker.
-      final String? targetPath =
-          event.path ?? await FilePicker.getDirectoryPath();
+      String? targetPath = event.path;
+      if (targetPath == null) {
+        final Uri? uri = await FilePicker.pickDirectory();
+        if (uri != null) {
+          targetPath = uri.scheme == 'file' ? uri.toFilePath() : uri.toString();
+        }
+      }
 
       if (targetPath != null) {
         emit(SwatScanningInProgress());

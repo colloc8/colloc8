@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -15,16 +15,15 @@ import 'translation_russian.dart';
 import 'translation_spanish.dart';
 import 'translation_urdu.dart';
 
-
-final Map<String, Map<String, dynamic>> languagesTermsRegistry = {
-    'arabic': TranslationArabic.arabic,
-    'bengali': TranslationBengali.bengali,
-    'english': TranslationEnglish.english,
-    'french': TranslationFrench.french,
-    'hindi': TranslationHindi.hindi,
-    'mandarin': TranslationMandarin.mandarin,
-    'portuguese': TranslationPortuguese.portuguese,
-    'russian': TranslationRussian.russian,
-    'spanish': TranslationSpanish.spanish,
-    'urdu': TranslationUrdu.urdu,
+final Map<String, Map<String, dynamic>> languagesStatsRegistry = {
+  'arabic': TranslationArabic.arabic,
+  'bengali': TranslationBengali.bengali,
+  'english': TranslationEnglish.english,
+  'french': TranslationFrench.french,
+  'hindi': TranslationHindi.hindi,
+  'mandarin': TranslationMandarin.mandarin,
+  'portuguese': TranslationPortuguese.portuguese,
+  'russian': TranslationRussian.russian,
+  'spanish': TranslationSpanish.spanish,
+  'urdu': TranslationUrdu.urdu,
 };

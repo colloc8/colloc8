@@ -1,16 +1,16 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 import 'dart:async';
 
 // Custom code
-import '../../../../../registry/app.dart'; 
+import '../../../../../registry/app.dart';
 import '../../../../../services/data/backup/manage_backup.dart';
+
 class BackupRestore extends StatefulWidget {
   final Future<void> Function(String backupName)? onRestore;
   const BackupRestore({super.key, this.onRestore});
@@ -68,11 +68,11 @@ class _BackupRestoreState extends State<BackupRestore> {
       } else {
         await Future.delayed(const Duration(seconds: 1));
       }
-      
+
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Backup "$backupName" restored!')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Backup "$backupName" restored!')));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

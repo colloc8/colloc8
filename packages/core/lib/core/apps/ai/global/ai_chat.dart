@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -9,7 +9,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:flutter/services.dart';
-
 
 // Custom code
 import '../../../../registry/app.dart';
@@ -100,7 +99,8 @@ class _AiChatDialogState extends State<AiChatDialog>
   }
 
   Future<void> _copyEntireChat() async {
-    final chatContent = widget.messages
+    final chatContent = widget
+        .messages
         .reversed // To get chronological order
         .map((msg) => "${msg.isUser ? 'You' : 'AI'}: ${msg.text}")
         .join('\n\n');
@@ -193,15 +193,16 @@ class _AiChatDialogState extends State<AiChatDialog>
           const SizedBox(width: 16),
           Text(
             'AI Assistant',
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.copyWith(color: Theme.of(context).appBarTheme.foregroundColor),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: Theme.of(context).appBarTheme.foregroundColor,
+            ),
           ),
           const Spacer(),
           IconButton(
-            icon: Icon(Icons.copy_all_outlined,
-                color: Theme.of(context).appBarTheme.foregroundColor),
+            icon: Icon(
+              Icons.copy_all_outlined,
+              color: Theme.of(context).appBarTheme.foregroundColor,
+            ),
             onPressed: _copyEntireChat,
             tooltip: widget.isPinned ? null : 'Copy entire chat',
           ),
@@ -209,8 +210,10 @@ class _AiChatDialogState extends State<AiChatDialog>
           // A pinned view without onClose is considered permanent.
           if (widget.onClose != null || !widget.isPinned) ...[
             IconButton(
-              icon: Icon(Icons.remove,
-                  color: Theme.of(context).appBarTheme.foregroundColor),
+              icon: Icon(
+                Icons.remove,
+                color: Theme.of(context).appBarTheme.foregroundColor,
+              ),
               onPressed: () {
                 if (widget.onClose != null) {
                   widget.onClose!();
@@ -221,8 +224,10 @@ class _AiChatDialogState extends State<AiChatDialog>
               tooltip: 'Minimize',
             ),
             IconButton(
-              icon: Icon(Icons.close,
-                  color: Theme.of(context).appBarTheme.foregroundColor),
+              icon: Icon(
+                Icons.close,
+                color: Theme.of(context).appBarTheme.foregroundColor,
+              ),
               onPressed: () {
                 if (widget.onClose != null) {
                   widget.onClose!();
@@ -256,7 +261,8 @@ class _AiChatDialogState extends State<AiChatDialog>
                 textCapitalization: TextCapitalization.sentences,
                 keyboardType: TextInputType.multiline,
                 minLines: _inputFocusNode.hasFocus ? 3 : 1,
-                maxLines: 6, // Allow the field to grow up to 6 lines, then scroll.
+                maxLines:
+                    6, // Allow the field to grow up to 6 lines, then scroll.
                 decoration: const InputDecoration(
                   hintText: 'Type a message or use voice...',
                   border: InputBorder.none,
@@ -271,7 +277,9 @@ class _AiChatDialogState extends State<AiChatDialog>
             tooltip: widget.isPinned ? null : 'Voice Input',
           ),
           ScaleTransition(
-            scale: _animationController.drive(Tween<double>(begin: 1.0, end: 0.8)),
+            scale: _animationController.drive(
+              Tween<double>(begin: 1.0, end: 0.8),
+            ),
             child: IconButton(
               icon: const Icon(Icons.send),
               onPressed: widget.isLoading
@@ -297,46 +305,30 @@ class ChatMessage {
 class ChatMessageWidget extends StatelessWidget {
   final ChatMessage message;
 
-  const ChatMessageWidget({required this.message});
+  const ChatMessageWidget({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment:
-            message.isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
-        children: [
-          if (!message.isUser) ...[
-            CircleAvatar(
-              backgroundColor: theme.primaryColor,
-              foregroundColor: theme.colorScheme.onPrimary,
-              child: const Icon(Icons.smart_toy_outlined),
-            ),
-            const SizedBox(width: 8.0),
-          ],
-          Flexible( // Allows message bubble to take available space
-            child: Container(
-              padding: const EdgeInsets.all(12.0),
-              decoration: BoxDecoration(
-                color: message.isUser
-                    ? theme.colorScheme.primaryContainer
-                    : theme.colorScheme.surfaceVariant,
-                borderRadius: BorderRadius.circular(12.0),
-              ),
-              child: SelectableText(
-                message.text,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: message.isUser
-                      ? theme.colorScheme.onPrimaryContainer
-                      : theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
+    return Align(
+      alignment: message.isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 8.0),
+        padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 14.0),
+        decoration: BoxDecoration(
+          color: message.isUser
+              ? theme.colorScheme.primaryContainer
+              : theme.colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        child: SelectableText(
+          message.text,
+          style: TextStyle(
+            color: message.isUser
+                ? theme.colorScheme.onPrimaryContainer
+                : theme.colorScheme.onSurfaceVariant,
           ),
-        ],
+        ),
       ),
     );
   }

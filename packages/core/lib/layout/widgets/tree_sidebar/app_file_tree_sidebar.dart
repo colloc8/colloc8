@@ -1,11 +1,11 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
-import 'package:material_ui/material_ui.dart';
 import 'dart:math' as math;
+import 'package:material_ui/material_ui.dart';
 import 'package:animated_tree_view/animated_tree_view.dart';
 
 // Custom Parts
@@ -14,12 +14,6 @@ import 'parts/filetree_item.dart';
 import 'parts/sidebar_resizer.dart';
 import 'parts/sidebar_search.dart';
 import 'parts/file_tree_utils.dart';
-
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/swat/swat/swat_bloc.dart';
-import '../../../core/swat/swat/swat_state.dart';
-
-
 
 class AppFileTreeSidebar extends StatefulWidget {
   final TreeNode<String> fileTree;
@@ -51,7 +45,7 @@ class _AppFileTreeSidebarState extends State<AppFileTreeSidebar> {
   TreeViewController<String, TreeNode<String>>? _controller;
   final TextEditingController _searchController = TextEditingController();
   final ScrollController _horizontalScrollController = ScrollController();
-  
+
   late TreeNode<String> _displayTree;
 
   // State for resizable sidebar width
@@ -76,7 +70,10 @@ class _AppFileTreeSidebarState extends State<AppFileTreeSidebar> {
 
   void _onSearchChanged() {
     setState(() {
-      _displayTree = FileTreeUtils.filterTree(widget.fileTree, _searchController.text);
+      _displayTree = FileTreeUtils.filterTree(
+        widget.fileTree,
+        _searchController.text,
+      );
       if (_searchController.text.isNotEmpty) {
         _controller?.expandAllChildren(_displayTree);
       }
@@ -139,7 +136,10 @@ class _AppFileTreeSidebarState extends State<AppFileTreeSidebar> {
                     child: SizedBox(
                       width: requiredWidth,
                       child: TreeView.simple(
-                        key: ValueKey(_searchController.text + _displayTree.children.length.toString()),
+                        key: ValueKey(
+                          _searchController.text +
+                              _displayTree.children.length.toString(),
+                        ),
                         tree: _displayTree,
                         onTreeReady: (c) => _controller = c,
                         builder: (context, node) => FileTreeItem(

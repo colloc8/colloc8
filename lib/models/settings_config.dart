@@ -4,11 +4,11 @@
  * root of this project in the file: license.md
  */
 
-import 'package:core/registry/settings_config.dart'; // adjust filename if needed
+import 'package:core/models/settings_config.dart';
 
-import 'apps/notes/notes_settings.dart';
-import 'apps/qr/qr_settings.dart';
-import 'apps/support/support_settings.dart';
+import '../apps/notes/notes_settings.dart';
+import '../apps/qr/qr_settings.dart';
+import '../apps/support/support_settings.dart';
 
 void registerClientSettingsConfig() {
   registerSettingsConfig({

@@ -1,10 +1,11 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -65,7 +66,7 @@ class GlobalResources {
       await global.create(recursive: true);
     }
 
-    //  Sync service structure app, language, theme
+    // Sync service structure app, language, theme
     for (final sub in ['app', 'language', 'theme']) {
       final subDir = Directory(p.join(sync.path, sub));
       if (!await subDir.exists()) {
@@ -131,7 +132,7 @@ class GlobalResources {
   ///
   /// Specific configuration files
   ///
-  ///
+
   /// Returns the local object.
   Future<File> get profileAppJson async =>
       File(p.join((await baseDir).path, 'local.json'));
@@ -174,7 +175,7 @@ class GlobalResources {
         mode: FileMode.append,
       );
     } catch (e) {
-      print('Failed to write error log: $e');
+      debugPrint('Failed to write error log: $e');
     }
   }
 
@@ -188,7 +189,7 @@ class GlobalResources {
         mode: FileMode.append,
       );
     } catch (e) {
-      print(logging);
+      debugPrint('$logging');
     }
   }
 }

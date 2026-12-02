@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -20,8 +20,11 @@ class Directories extends StatefulWidget {
 
 class _DirectoriesState extends State<Directories> {
   Future<void> _pick(BuildContext context, String key) async {
-    String? path = await FilePicker.getDirectoryPath();
-    if (path != null) {
+    final Uri? uri = await FilePicker.pickDirectory();
+    if (uri != null) {
+      final String path = uri.scheme == 'file'
+          ? uri.toFilePath()
+          : uri.toString();
       await configManager.updateItem(
         type: "app",
         machineName: "app",
@@ -47,7 +50,9 @@ class _DirectoriesState extends State<Directories> {
 
     final appData = appDataList.first;
     final Map<String, dynamic> dirs =
-        appData['local']['user']['settings']['directories'] as Map<String, dynamic>? ?? {};
+        appData['local']['user']['settings']['directories']
+            as Map<String, dynamic>? ??
+        {};
 
     return Column(
       children: [
@@ -55,29 +60,29 @@ class _DirectoriesState extends State<Directories> {
           context,
           labels['directories']?['documents'] ?? "",
           Icons.description,
-          dirs['documents'],
-          "documents"
+          dirs['documents'] ?? "",
+          "documents",
         ),
         _tile(
           context,
           labels['directories']?['music'] ?? "",
           Icons.audiotrack,
-          dirs['music'],
-          "music"
+          dirs['music'] ?? "",
+          "music",
         ),
         _tile(
           context,
           labels['directories']?['pictures'] ?? "",
           Icons.image,
-          dirs['pictures'],
-          "pictures"
+          dirs['pictures'] ?? "",
+          "pictures",
         ),
         _tile(
           context,
           labels['directories']?['videos'] ?? "",
           Icons.video_library,
-          dirs['videos'],
-          "videos"
+          dirs['videos'] ?? "",
+          "videos",
         ),
       ],
     );
@@ -88,7 +93,7 @@ class _DirectoriesState extends State<Directories> {
     String title,
     IconData icon,
     String directories,
-    String key
+    String key,
   ) {
     final labels = context.labels['user'] ?? {};
     final bool isSet = directories.isNotEmpty && directories != "Not set";

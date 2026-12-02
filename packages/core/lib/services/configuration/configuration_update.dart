@@ -1,17 +1,17 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
 import 'dart:convert';
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
-
+import '../../models/global_config.dart';
 
 class ConfigurationUpdate {
   Future<void> updateValue({
-    required globalConfig,
+    required GlobalConfig globalConfig,
     required String type,
     required String machineName,
     required String keyPath,
@@ -35,6 +35,7 @@ class ConfigurationUpdate {
       );
       return;
     }
+
     List<String> keys = keyPath.split('.');
     dynamic current = targetData;
 

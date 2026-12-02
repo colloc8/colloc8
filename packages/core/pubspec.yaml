@@ -34,14 +34,14 @@ dependencies:
   provider: any
   shared_preferences: any
   speech_to_text: any
-  window_manager: any
+  window_manager: ^0.4.3
   webview_flutter: any
   url_launcher: any
   md_editor:
     git:
       url: https://github.com/purencool/flutter_md_editor.git
+  material_ui: ^1.11.1
 
-  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

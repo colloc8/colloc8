@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -26,8 +26,8 @@ class FileTreeItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String path = node.data ?? "Open/create category";
-    final String displayLabel = node.isLeaf 
-        ? p.basenameWithoutExtension(path) 
+    final String displayLabel = node.isLeaf
+        ? p.basenameWithoutExtension(path)
         : p.basename(path);
 
     return CallbackShortcuts(
@@ -64,8 +64,12 @@ class FileTreeItem extends StatelessWidget {
               style: const TextStyle(fontSize: 13),
             ),
             selected: isSelected,
-            selectedTileColor: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.5),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+            selectedTileColor: Theme.of(
+              context,
+            ).colorScheme.primaryContainer.withValues(alpha: 0.5),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4),
+            ),
             onTap: () {
               if (!node.isLeaf) controller?.toggleExpansion(node);
               onNodeTap(node);

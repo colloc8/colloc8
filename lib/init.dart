@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -8,12 +8,11 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:window_manager/window_manager.dart';
-//import 'package:webview_cef/webview_cef.dart' as webview;
+// import 'package:webview_cef/webview_cef.dart' as webview;
 import 'package:path/path.dart' as p;
 
-
 // Custom code
-import 'registry/configuration.dart';
+import 'package:core/registry/configuration.dart';
 
 /// Entry point called in main.dart
 class Init {
@@ -22,21 +21,22 @@ class Init {
     await _setupEnvironment();
     await _setupWindowManager();
     // if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
-    //  await _initializeWebView();
+    //   await _initializeWebView();
     // }
   }
 
-
-  //TODO waiting for the follow to branch to be merged https://github.com/hlwhl/webview_cef/pull/199
-  //also the the path in this are not correct need to be fixed.  
+  // TODO: Waiting for cachePath support in webview_cef (PR #199 was closed/superseded).
+  // ignore: unused_element
   static Future<void> _initializeWebView() async {
     const String appName = 'Conferjents';
     String? cachePath;
 
     if (Platform.isWindows) {
-      final appData = Platform.environment['APPDATA'];
-      if (appData != null) {
-        cachePath = p.join(appData, appName, 'CefCache');
+      final localAppData =
+          Platform.environment['LOCALAPPDATA'] ??
+          Platform.environment['APPDATA'];
+      if (localAppData != null) {
+        cachePath = p.join(localAppData, appName, 'CefCache');
       }
     } else if (Platform.isMacOS) {
       final home = Platform.environment['HOME'];
@@ -54,7 +54,7 @@ class Init {
     cachePath ??= p.join(Directory.systemTemp.path, appName, 'CefCache');
 
     await Directory(cachePath).create(recursive: true);
-    //await webview.WebviewManager().initialize(cachePath: cachePath);
+    // await webview.WebviewManager().initialize(cachePath: cachePath);
   }
 
   static Future<void> _setupEnvironment() async {

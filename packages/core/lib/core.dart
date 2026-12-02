@@ -1,5 +1,14 @@
-library core;
+/*
+ * Copyright (C) 2026 [The Organisation]
+ * This file is subject to the license agreement found in the
+ * root of this project in the file: license.md
+ */
 
+// ============================================================================
+// CORE SYSTEM APPS (Shared across client & corp)
+// ============================================================================
+
+// AI
 export 'core/apps/ai/ai_permissions.dart';
 export 'core/apps/ai/ai_settings.dart';
 export 'core/apps/ai/app/ai.dart';
@@ -7,131 +16,74 @@ export 'core/apps/ai/global/ai_chat.dart';
 export 'core/apps/ai/home/widget.dart';
 export 'core/apps/ai/menu/ai_menu_item.dart';
 export 'core/apps/ai/translation/ai.dart';
-export 'core/apps/ai/translation/translation_arabic.dart';
-export 'core/apps/ai/translation/translation_bengali.dart';
-export 'core/apps/ai/translation/translation_english.dart';
-export 'core/apps/ai/translation/translation_french.dart';
-export 'core/apps/ai/translation/translation_hindi.dart';
-export 'core/apps/ai/translation/translation_mandarin.dart';
-export 'core/apps/ai/translation/translation_portuguese.dart';
-export 'core/apps/ai/translation/translation_russian.dart';
-export 'core/apps/ai/translation/translation_spanish.dart';
-export 'core/apps/ai/translation/translation_urdu.dart';
+
+// Home
 export 'core/apps/home/app/home.dart';
 export 'core/apps/home/home_permissions.dart';
 export 'core/apps/home/home/widget.dart';
 export 'core/apps/home/menu/home_menu_item.dart';
 export 'core/apps/home/translation/home.dart';
-export 'core/apps/home/translation/translation_arabic.dart';
-export 'core/apps/home/translation/translation_bengali.dart';
-export 'core/apps/home/translation/translation_english.dart';
-export 'core/apps/home/translation/translation_french.dart';
-export 'core/apps/home/translation/translation_hindi.dart';
-export 'core/apps/home/translation/translation_mandarin.dart';
-export 'core/apps/home/translation/translation_portuguese.dart';
-export 'core/apps/home/translation/translation_russian.dart';
-export 'core/apps/home/translation/translation_spanish.dart';
-export 'core/apps/home/translation/translation_urdu.dart';
+
+// Menu
 export 'core/apps/menu/translation/menu.dart';
-export 'core/apps/menu/translation/translation_arabic.dart';
-export 'core/apps/menu/translation/translation_bengali.dart';
-export 'core/apps/menu/translation/translation_english.dart';
-export 'core/apps/menu/translation/translation_french.dart';
-export 'core/apps/menu/translation/translation_hindi.dart';
-export 'core/apps/menu/translation/translation_mandarin.dart';
-export 'core/apps/menu/translation/translation_portuguese.dart';
-export 'core/apps/menu/translation/translation_russian.dart';
-export 'core/apps/menu/translation/translation_spanish.dart';
-export 'core/apps/menu/translation/translation_urdu.dart';
+
+// Stats
 export 'core/apps/stats/app/stats.dart';
 export 'core/apps/stats/home/widget.dart';
 export 'core/apps/stats/menu/stats_menu_item.dart';
 export 'core/apps/stats/stats_permissions.dart';
 export 'core/apps/stats/translation/stats.dart';
-export 'core/apps/stats/translation/translation_arabic.dart';
-export 'core/apps/stats/translation/translation_bengali.dart';
-export 'core/apps/stats/translation/translation_english.dart';
-export 'core/apps/stats/translation/translation_french.dart';
-export 'core/apps/stats/translation/translation_hindi.dart';
-export 'core/apps/stats/translation/translation_mandarin.dart';
-export 'core/apps/stats/translation/translation_portuguese.dart';
-export 'core/apps/stats/translation/translation_russian.dart';
-export 'core/apps/stats/translation/translation_spanish.dart';
-export 'core/apps/stats/translation/translation_urdu.dart';
-export 'core/apps/sync/app/parts/backup_create.dart';
-export 'core/apps/sync/app/parts/backup_restore.dart';
-export 'core/apps/sync/app/parts/sync_data.dart';
+
+// Sync
 export 'core/apps/sync/app/sync.dart';
 export 'core/apps/sync/home/widget.dart';
 export 'core/apps/sync/menu/sync_menu_item.dart';
 export 'core/apps/sync/sync_permissions.dart';
 export 'core/apps/sync/translation/sync.dart';
-export 'core/apps/sync/translation/translation_arabic.dart';
-export 'core/apps/sync/translation/translation_bengali.dart';
-export 'core/apps/sync/translation/translation_english.dart';
-export 'core/apps/sync/translation/translation_french.dart';
-export 'core/apps/sync/translation/translation_hindi.dart';
-export 'core/apps/sync/translation/translation_mandarin.dart';
-export 'core/apps/sync/translation/translation_portuguese.dart';
-export 'core/apps/sync/translation/translation_russian.dart';
-export 'core/apps/sync/translation/translation_spanish.dart';
-export 'core/apps/sync/translation/translation_urdu.dart';
+
+// Terms
 export 'core/apps/terms/app/terms.dart';
 export 'core/apps/terms/home/widget.dart';
 export 'core/apps/terms/menu/terms_menu_item.dart';
 export 'core/apps/terms/terms_permissions.dart';
 export 'core/apps/terms/translation/terms.dart';
-export 'core/apps/terms/translation/translation_arabic.dart';
-export 'core/apps/terms/translation/translation_bengali.dart';
-export 'core/apps/terms/translation/translation_english.dart';
-export 'core/apps/terms/translation/translation_french.dart';
-export 'core/apps/terms/translation/translation_hindi.dart';
-export 'core/apps/terms/translation/translation_mandarin.dart';
-export 'core/apps/terms/translation/translation_portuguese.dart';
-export 'core/apps/terms/translation/translation_russian.dart';
-export 'core/apps/terms/translation/translation_spanish.dart';
-export 'core/apps/terms/translation/translation_urdu.dart';
+
+// User
 export 'core/apps/user/app/user.dart';
 export 'core/apps/user/home/widget.dart';
 export 'core/apps/user/menu/login_menu_item.dart';
-export 'core/apps/user/menu/parts/login_form.dart';
-export 'core/apps/user/menu/parts/user_session_view.dart';
 export 'core/apps/user/menu/user_menu_item.dart';
 export 'core/apps/user/settings/developer.dart';
 export 'core/apps/user/settings/directories.dart';
 export 'core/apps/user/settings/id.dart';
 export 'core/apps/user/settings/language.dart';
 export 'core/apps/user/theme/developer.dart';
-export 'core/apps/user/translation/translation_arabic.dart';
-export 'core/apps/user/translation/translation_bengali.dart';
-export 'core/apps/user/translation/translation_english.dart';
-export 'core/apps/user/translation/translation_french.dart';
-export 'core/apps/user/translation/translation_hindi.dart';
-export 'core/apps/user/translation/translation_mandarin.dart';
-export 'core/apps/user/translation/translation_portuguese.dart';
-export 'core/apps/user/translation/translation_russian.dart';
-export 'core/apps/user/translation/translation_spanish.dart';
-export 'core/apps/user/translation/translation_urdu.dart';
 export 'core/apps/user/translation/user.dart';
 export 'core/apps/user/user_ai.dart';
 export 'core/apps/user/user_permissions.dart';
 export 'core/apps/user/user_route.dart';
 export 'core/apps/user/user_settings.dart';
+
+// ============================================================================
+// CORE INFRASTRUCTURE, LAYOUT & THEMES
+// ============================================================================
+
+// Error, Interfaces, Network & Utilities
 export 'core/error/fail_safe.dart';
 export 'core/interfaces/ai_app_interface.dart';
 export 'core/network/pipe_proxy.dart';
+export 'core/utility/format_and_print.dart';
+
+// SWAT (Network, Security, State)
 export 'core/swat/network/network_bloc.dart';
-export 'core/swat/network/network_event.dart';
-export 'core/swat/network/network_state.dart';
 export 'core/swat/security/security_bloc.dart';
-export 'core/swat/security/security_event.dart';
-export 'core/swat/security/security_state.dart';
 export 'core/swat/swat/swat_bloc.dart';
 export 'core/swat/swat/swat_event.dart';
 export 'core/swat/swat/swat_state.dart';
+
+// Themes & Layout Widgets
 export 'core/themes/theme_dark.dart';
 export 'core/themes/theme_default.dart';
-export 'core/utility/format_and_print.dart';
 export 'layout/theme.dart';
 export 'layout/widgets/access_denied.dart';
 export 'layout/widgets/app_category_input.dart';
@@ -142,51 +94,33 @@ export 'layout/widgets/app_menu_item.dart';
 export 'layout/widgets/app_menu_item_styled.dart';
 export 'layout/widgets/app_workflow_input.dart';
 export 'layout/widgets/tree_sidebar/app_file_tree_sidebar.dart';
-export 'layout/widgets/tree_sidebar/parts/filetree_item.dart';
-export 'layout/widgets/tree_sidebar/parts/file_tree_utils.dart';
-export 'layout/widgets/tree_sidebar/parts/sidebar_header.dart';
-export 'layout/widgets/tree_sidebar/parts/sidebar_resizer.dart';
-export 'layout/widgets/tree_sidebar/parts/sidebar_search.dart';
+
+// ============================================================================
+// MODELS & REGISTRIES
+// ============================================================================
+
+// Models
+export 'models/ai_commands.dart';
+export 'models/app.dart';
+export 'models/app/app_global.dart';
+export 'models/app/app_init.dart';
+export 'models/app/app_local.dart';
+export 'models/app/app_sync.dart';
+export 'models/global_config.dart';
+export 'models/global_resources.dart';
+export 'models/keybindings.dart';
+export 'models/permissions.dart';
+export 'models/routes.dart';
+export 'models/settings.dart';
+export 'models/themes.dart';
+export 'models/translations.dart';
+
+// Registries
 export 'registry/activeconfiguration.dart';
-export 'registry/ai.dart';
-export 'registry/app.dart';
+export 'registry/ai.dart' hide Ai;
+export 'registry/app.dart' hide Ai;
 export 'registry/configuration.dart';
 export 'registry/data.dart';
 export 'registry/keybindings.dart';
 export 'registry/logging.dart';
 export 'registry/menu.dart';
-export 'registry/permissions.dart';
-export 'registry/resources.dart';
-export 'registry/routes.dart';
-export 'registry/settings.dart';
-export 'registry/swat.dart';
-export 'registry/theme.dart';
-export 'services/ai/ai_chat.dart';
-export 'services/ai/ai_commands.dart';
-export 'services/ai/ai.dart';
-export 'services/ai/ai_gemini_provider.dart';
-export 'services/app/routes.dart';
-export 'services/authentication.dart';
-export 'services/configuration/active_configuration.dart';
-export 'services/configuration/configuration.dart';
-export 'services/configuration/configuration_filter.dart';
-export 'services/configuration/configuration_get.dart';
-export 'services/configuration/configuration_object.dart';
-export 'services/configuration/configuration_rebuild.dart';
-export 'services/configuration/configuration_search.dart';
-export 'services/configuration/configuration_update.dart';
-export 'services/data/backup/create_backup.dart';
-export 'services/data/backup/manage_backup.dart';
-export 'services/email/send.dart';
-export 'services/encryption/encryption_base.dart';
-export 'services/encryption/encryption.dart';
-export 'services/endpoint_requests.dart';
-export 'services/installation/secure_storage.dart';
-export 'services/io/file_node.dart';
-export 'services/io/resources_system.dart';
-export 'services/keybindings/keybindings_listeners.dart';
-export 'services/logging/logging.dart';
-export 'services/os.dart';
-export 'services/permissions/permissions.dart';
-export 'services/resources.dart';
-export 'services/synchronization/backups/sync.dart';

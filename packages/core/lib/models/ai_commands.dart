@@ -1,10 +1,8 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
-
-import '../apps/notes/notes_ai.dart';
 
 import 'package:core/core/interfaces/ai_app_interface.dart';
 
@@ -16,12 +14,9 @@ import 'package:core/core/apps/user/user_ai.dart';
 /// parts of the application (e.g., Notes, User). It allows for a unified
 /// way to "push" command definitions from modules and "pull" or execute them
 /// from a central point like the AI chat dialog.
-class AiCommands{
+class AiCommands {
   /// A map of registered AI application modules.
-  final Map<String, AiAppInterface> _apps = {
-    'notes': NotesAi(),
-    'user': UsersAi(),
-  };
+  final Map<String, AiAppInterface> _apps = {'user': UsersAi()};
 
   /// A map that aggregates all command definitions from all registered modules.
   /// The key is the command string (e.g., '/notes-files'), and the value is the

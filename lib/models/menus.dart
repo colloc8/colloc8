@@ -7,15 +7,14 @@
 import 'package:core/registry/menu.dart';
 
 // Apps
-import 'apps/browser/menu/browser_menu_item.dart';
-import 'apps/calendar/menu/calendar_menu_item.dart';
-import 'apps/documents/menu/documents_menu_item.dart';
-import 'apps/email/menu/email_menu_item.dart';
-import 'apps/news/menu/news_menu_item.dart';
-import 'apps/notes/menu/notes_menu_item.dart';
-import 'apps/podcasts/menu/podcasts_menu_item.dart';
-import 'apps/qr/menu/qr_menu_item.dart';
-import 'apps/support/menu/support_menu_item.dart';
+import '../apps/browser/menu/browser_menu_item.dart';
+import '../apps/calendar/menu/calendar_menu_item.dart';
+import '../apps/documents/menu/documents_menu_item.dart';
+import '../apps/email/menu/email_menu_item.dart';
+import '../apps/news/menu/news_menu_item.dart';
+import '../apps/notes/menu/notes_menu_item.dart';
+import '../apps/podcasts/menu/podcasts_menu_item.dart';
+import '../apps/qr/menu/qr_menu_item.dart';
 
 void registerClientMenus() {
   registerMenus({
@@ -27,6 +26,5 @@ void registerClientMenus() {
     'notes': (labels) => NotesMenuItem(labels: labels),
     'podcast': (labels) => PodcastsMenuItem(labels: labels),
     'qr': (labels) => QrMenuItem(labels: labels),
-    'support': (labels) => SupportMenuItem(labels: labels),
   });
 }

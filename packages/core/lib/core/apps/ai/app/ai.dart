@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -280,31 +280,25 @@ class _ChatMessageWidget extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 16.0),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: message.isUser
             ? MainAxisAlignment.end
             : MainAxisAlignment.start,
         children: [
-          if (!message.isUser) ...[
-            CircleAvatar(
-              backgroundColor: theme.primaryColor,
-              foregroundColor: theme.colorScheme.onPrimary,
-              child: const Icon(Icons.smart_toy_outlined),
-            ),
-            const SizedBox(width: 8.0),
-          ],
           Flexible(
             child: Container(
-              padding: const EdgeInsets.all(12.0),
+              padding: const EdgeInsets.symmetric(
+                vertical: 10.0,
+                horizontal: 14.0,
+              ),
               decoration: BoxDecoration(
                 color: message.isUser
                     ? theme.colorScheme.primaryContainer
-                    : theme.colorScheme.surfaceVariant,
+                    : theme.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12.0),
               ),
               child: SelectableText(
                 message.text,
-                style: theme.textTheme.bodyMedium?.copyWith(
+                style: TextStyle(
                   color: message.isUser
                       ? theme.colorScheme.onPrimaryContainer
                       : theme.colorScheme.onSurfaceVariant,
