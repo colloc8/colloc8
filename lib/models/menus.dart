@@ -7,14 +7,14 @@
 import 'package:core/registry/menu.dart';
 
 // Apps
-import '../apps/browser/menu/browser_menu_item.dart';
-import '../apps/calendar/menu/calendar_menu_item.dart';
-import '../apps/documents/menu/documents_menu_item.dart';
-import '../apps/email/menu/email_menu_item.dart';
-import '../apps/news/menu/news_menu_item.dart';
-import '../apps/notes/menu/notes_menu_item.dart';
-import '../apps/podcasts/menu/podcasts_menu_item.dart';
-import '../apps/qr/menu/qr_menu_item.dart';
+import 'package:client/apps/browser/menu/browser_menu_item.dart';
+import 'package:client/apps/calendar/menu/calendar_menu_item.dart';
+import 'package:client/apps/documents/menu/documents_menu_item.dart';
+import 'package:client/apps/email/menu/email_menu_item.dart';
+import 'package:client/apps/news/menu/news_menu_item.dart';
+import 'package:client/apps/notes/menu/notes_menu_item.dart';
+import 'package:client/apps/podcasts/menu/podcasts_menu_item.dart';
+import 'package:client/apps/qr/menu/qr_menu_item.dart';
 
 void registerClientMenus() {
   registerMenus({

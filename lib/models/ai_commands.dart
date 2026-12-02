@@ -4,7 +4,7 @@
  * root of this project in the file: license.md
  */
 
-import '../apps/notes/notes_ai.dart';
+import 'package:client/apps/notes/notes_ai.dart';
 
 import 'package:core/core/interfaces/ai_app_interface.dart';
 

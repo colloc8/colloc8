@@ -6,9 +6,9 @@
 
 import 'package:core/models/settings_config.dart';
 
-import '../apps/notes/notes_settings.dart';
-import '../apps/qr/qr_settings.dart';
-import '../apps/support/support_settings.dart';
+import 'package:client/apps/notes/notes_settings.dart';
+import 'package:client/apps/qr/qr_settings.dart';
+import 'package:client/apps/support/support_settings.dart';
 
 void registerClientSettingsConfig() {
   registerSettingsConfig({

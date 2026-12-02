@@ -1,4 +1,4 @@
-name: client
+name: app
 description: "Allows users to recieve data from services and sync them between devices."
 publish_to: 'none'
 version: 1.0.0+1
@@ -8,11 +8,14 @@ environment:
 
 workspace:
   - packages/core
+  - packages/client
   - packages/corp
 
 dependencies:
   core:
     path: packages/core
+  client:
+    path: packages/client
   corp:
     path: packages/corp
   flutter:

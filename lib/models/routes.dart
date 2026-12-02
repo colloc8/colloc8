@@ -6,15 +6,15 @@
 
 import 'package:core/registry/routes.dart';
 
-import '../apps/browser/app/browser.dart';
-import '../apps/calendar/app/calendar.dart';
-import '../apps/documents/app/documents.dart';
-import '../apps/email/app/email.dart';
-import '../apps/news/app/news.dart';
-import '../apps/notes/app/notes.dart';
-import '../apps/podcasts/app/podcasts.dart';
-import '../apps/qr/app/qr.dart';
-import '../apps/support/app/support.dart';
+import 'package:client/apps/browser/app/browser.dart';
+import 'package:client/apps/calendar/app/calendar.dart';
+import 'package:client/apps/documents/app/documents.dart';
+import 'package:client/apps/email/app/email.dart';
+import 'package:client/apps/news/app/news.dart';
+import 'package:client/apps/notes/app/notes.dart';
+import 'package:client/apps/podcasts/app/podcasts.dart';
+import 'package:client/apps/qr/app/qr.dart';
+import 'package:client/apps/support/app/support.dart';
 
 void registerClientRoutes() {
   registerRoutes({

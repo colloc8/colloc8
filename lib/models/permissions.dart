@@ -8,15 +8,15 @@
 import 'package:core/models/permissions.dart' as core_permissions;
 
 // Apps
-import '../apps/browser/browser_permissions.dart';
-import '../apps/calendar/calendar_permissions.dart';
-import '../apps/documents/documents_permissions.dart';
-import '../apps/email/email_permissions.dart';
-import '../apps/news/news_permissions.dart';
-import '../apps/notes/notes_permissions.dart';
-import '../apps/podcasts/podcasts_permissions.dart';
-import '../apps/qr/qr_permissions.dart';
-import '../apps/support/support_permissions.dart';
+import 'package:client/apps/browser/browser_permissions.dart';
+import 'package:client/apps/calendar/calendar_permissions.dart';
+import 'package:client/apps/documents/documents_permissions.dart';
+import 'package:client/apps/email/email_permissions.dart';
+import 'package:client/apps/news/news_permissions.dart';
+import 'package:client/apps/notes/notes_permissions.dart';
+import 'package:client/apps/podcasts/podcasts_permissions.dart';
+import 'package:client/apps/qr/qr_permissions.dart';
+import 'package:client/apps/support/support_permissions.dart';
 
 final Map<String, Map<String, dynamic>> permissionsRegistry = {
   ...core_permissions.permissionsRegistry,
