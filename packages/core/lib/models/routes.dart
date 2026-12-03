@@ -4,6 +4,19 @@
  * root of this project in the file: license.md
  */
 
-import 'package:core/core/apps/user/user_route.dart';
+import '../core/apps/user/user_route.dart';
 
-final List<Map<String, dynamic>> buildRoutes = [UserRoute.route];
+final List<Map<String, dynamic>> _registeredApiRoutes = [
+  UserRoute.route,
+];
+
+void registerApiRoutes(List<Map<String, dynamic>> routes) {
+  for (final route in routes) {
+    if (!_registeredApiRoutes.contains(route)) {
+      _registeredApiRoutes.add(route);
+    }
+  }
+}
+
+List<Map<String, dynamic>> get buildRoutes =>
+    List.unmodifiable(_registeredApiRoutes);

@@ -6,10 +6,10 @@
  */
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:app/models/routes.dart';
+import 'package:app/registry/ai_commands.dart';
 
 void main() {
-  group('models/routes', () {
+  group('models/ai_commands', () {
     test('loads and compiles cleanly', () {
       expect(true, isTrue);
     });

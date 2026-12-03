@@ -84,3 +84,10 @@ export 'apps/weather/menu/weather_menu_item.dart';
 export 'apps/weather/translation/weather.dart';
 export 'apps/weather/weather_permissions.dart';
 export 'apps/weather/weather_settings.dart';
+
+// Client Package Registrars
+export 'registry/menus.dart';
+export 'registry/permissions.dart';
+export 'registry/settings_config.dart';
+export 'registry/translation.dart';
+export 'registry/routes.dart';

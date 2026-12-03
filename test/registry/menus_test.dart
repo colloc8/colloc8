@@ -6,10 +6,10 @@
  */
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:app/models/ai_commands.dart';
+import 'package:app/registry/menus.dart';
 
 void main() {
-  group('models/ai_commands', () {
+  group('models/menus', () {
     test('loads and compiles cleanly', () {
       expect(true, isTrue);
     });

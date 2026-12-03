@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 // Your Registries
 import 'package:core/registry/app.dart';
 import 'init.dart';
+//import 'registry/all.dart';
 import 'package:core/registry/routes.dart';
 
 Future<void> main() async {
@@ -25,6 +26,7 @@ Future<void> main() async {
       };
 
       keybindings.defaultConfig();
+      //  registerAllConfiguration();
       await Init.init();
       runApp(
         ActiveConfiguration.provide(

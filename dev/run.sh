@@ -11,11 +11,13 @@ set -e
 # Run Linux
 ##
 if [ "$1" == "linux" ]; then
-  flutter config --enable-linux-desktop
-  rm -rf ./linux
-  flutter create . --platforms=linux
-  flutter clean
-  flutter pub get
+    if [ "$2" == "rebuild" ]; then
+        flutter config --enable-linux-desktop
+        rm -rf ./linux
+        flutter create . --platforms=linux
+        flutter clean
+        flutter pub get
+    fi
   #flutter pub run flutter_launcher_icons
   flutter run -d linux
 fi

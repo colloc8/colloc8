@@ -6,10 +6,10 @@
  */
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:app/models/menus.dart';
+import 'package:app/registry/translation.dart';
 
 void main() {
-  group('models/menus', () {
+  group('models/translation', () {
     test('loads and compiles cleanly', () {
       expect(true, isTrue);
     });

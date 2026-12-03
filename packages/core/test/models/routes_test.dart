@@ -6,7 +6,7 @@
  */
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:core/models/routes.dart';
+import 'package:core/registry/routes.dart';
 
 void main() {
   group('models/routes', () {

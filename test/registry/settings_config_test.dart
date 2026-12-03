@@ -6,10 +6,10 @@
  */
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:app/models/translation.dart';
+import 'package:app/registry/settings_config.dart';
 
 void main() {
-  group('models/translation', () {
+  group('models/settings_config', () {
     test('loads and compiles cleanly', () {
       expect(true, isTrue);
     });

@@ -4,10 +4,11 @@
  * root of this project in the file: license.md
  */
 
-import 'package:core/models/routes.dart' as core_routes;
-import 'package:client/apps/notes/notes_route.dart';
+import 'package:client/client.dart';
 
-final List<Map<String, dynamic>> buildRoutes = [
-  NotesRoute.route,
-  ...core_routes.buildRoutes,
-];
+//import 'package:corp/corp.dart';
+
+void registerAllRoutes() {
+  registerClientRoutes();
+  //registerCorpRoutes();
+}

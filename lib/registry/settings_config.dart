@@ -1,0 +1,15 @@
+/*
+ * Copyright (C) 2026 [The Organisation]
+ * This file is subject to the license agreement found in the
+ * root of this project in the file: license.md
+ */
+
+import 'package:client/client.dart';
+// import 'package:corp/corp.dart';
+// import 'package:paid/paid.dart';
+
+void registerAllSettings() {
+  registerClientSettings();
+  // registerCorpSettings();
+  // registerPaidSettings();
+}
