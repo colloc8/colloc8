@@ -1,5 +1,5 @@
 import './registry/menus.dart';
-import './registry/menus_order.dart';
+import './registry/menu_order.dart';
 import './registry/routes.dart';
 import './registry/permissions.dart';
 import './registry/settings_config.dart';

@@ -1,14 +1,13 @@
 #!/bin/bash
-
-# Exit immediately if a command exits with a non-zero status.
 set -e
 
-# This script is for running the application on various platforms.
-# It has been refactored to be non-destructive and more efficient.
-# It no longer uses `flutter create .` or `rm -rf`, which can cause loss of native configuration.
+# Load .env from project root
+set -a
+source "$(dirname "$0")/../.env"
+set +a
 
 ##
-# Run Linux
+# Linux
 ##
 if [ "$1" == "linux" ]; then
     if [ "$2" == "rebuild" ]; then
@@ -18,42 +17,42 @@ if [ "$1" == "linux" ]; then
         flutter clean
         flutter pub get
     fi
-  #flutter pub run flutter_launcher_icons
-  flutter run -d linux
+    sed -i "s/set(BINARY_NAME \".*\")/set(BINARY_NAME \"${APP_NAME}\")/" linux/CMakeLists.txt
+    sed -i "s/set(APPLICATION_ID \".*\")/set(APPLICATION_ID \"${APP_ORG}\")/" linux/CMakeLists.txt
+    flutter run -d linux
 fi
 
 ##
-# Run MacOs
+# macOS
 ##
 if [ "$1" == "macos" ]; then
   flutter config --enable-macos-desktop
   flutter pub get
   flutter pub run flutter_launcher_icons
+  sed -i '' "/<key>CFBundleIdentifier<\/key>/N; s|<string>.*</string>|<string>${APP_ORG}</string>|" macos/Runner/Info.plist
   flutter run -d macos
 fi
 
 ##
-# Run iOS
+# iOS
 ##
 if [ "$1" == "ios" ]; then
   flutter config --enable-ios
   flutter pub get
   flutter pub run flutter_launcher_icons
+  sed -i '' "/<key>CFBundleIdentifier<\/key>/N; s|<string>.*</string>|<string>${APP_ORG}</string>|" ios/Runner/Info.plist
   echo "Available iOS simulators:"
   flutter emulators
-  echo "To run, use: flutter run -d <emulator_id>"
-  echo "Or connect a physical device and use: flutter run"
 fi
 
 ##
-# Run Android
+# Android
 ##
 if [ "$1" == "android" ]; then
   flutter config --enable-android
   flutter pub get
   flutter pub run flutter_launcher_icons
+  sed -i "s/applicationId \".*\"/applicationId \"${APP_ORG}\"/" android/app/build.gradle
   echo "Available Android emulators:"
   flutter emulators
-  echo "To run, use: flutter run -d <emulator_id>"
-  echo "Or connect a physical device and use: flutter run"
 fi
