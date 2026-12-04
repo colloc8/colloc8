@@ -1,13 +1,13 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
 import 'package:material_ui/material_ui.dart';
 
 // Custom
-import '../../registry/app.dart'; 
+import '../../registry/app.dart';
 
 class AppMenuItem extends StatelessWidget {
   final String? permissionKey;

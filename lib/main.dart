@@ -11,9 +11,10 @@ import 'package:material_ui/material_ui.dart';
 
 // Your Registries
 import 'package:core/registry/app.dart';
-import 'init.dart';
-//import 'registry/all.dart';
 import 'package:core/registry/routes.dart';
+
+import 'all.dart';
+import 'init.dart';
 
 Future<void> main() async {
   runZonedGuarded(
@@ -26,7 +27,7 @@ Future<void> main() async {
       };
 
       keybindings.defaultConfig();
-      //  registerAllConfiguration();
+      registerAllConfiguration();
       await Init.init();
       runApp(
         ActiveConfiguration.provide(
@@ -42,6 +43,7 @@ Future<void> main() async {
       );
     },
     (error, stack) {
+      debugPrint('FATAL: $error\n$stack');
       GlobalResources().logStackTraceError(error, stack);
     },
   );

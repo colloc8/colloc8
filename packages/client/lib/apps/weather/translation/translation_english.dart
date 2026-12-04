@@ -1,6 +1,6 @@
 /*
  * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
+ * This file is subject to the license agreement found in the
  * root of this project in the file: license.md
  */
 
@@ -9,6 +9,6 @@ class TranslationEnglish {
   static const Map<String, dynamic> english = {
     "type": "translation",
     "machine_name": "english",
-    "qr": {"menu_item": "Qr", "title": "Qr"},
+    "weather": {"menu_item": "Weather", "title": "Weather"},
   };
 }

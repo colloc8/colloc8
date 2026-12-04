@@ -123,5 +123,6 @@ export 'registry/data.dart';
 export 'registry/keybindings.dart';
 export 'registry/logging.dart';
 export 'registry/menu.dart';
+export 'registry/menu_order.dart';
 export 'registry/routes.dart';
 export 'models/routes.dart';

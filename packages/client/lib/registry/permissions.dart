@@ -18,18 +18,17 @@ import '../apps/support/support_permissions.dart';
 import '../apps/weather/weather_permissions.dart';
 
 Map<String, Map<String, dynamic>> get clientPermissions => {
-  ...BrowserPermissions.permissions,
-  ...CalendarPermissions.permissions,
-  ...DocumentsPermissions.permissions,
-  ...EmailPermissions.permissions,
-  ...NewsPermissions.permissions,
-  ...NotesPermissions.permissions,
-  ...PodcastsPermissions.permissions,
-  ...QrPermissions.permissions,
-  ...SupportPermissions.permissions,
-  ...WeatherPermissions.permissions,
+  'browser': BrowserPermissions.permissions,
+  'calendar': CalendarPermissions.permissions,
+  'documents': DocumentsPermissions.permissions,
+  'email': EmailPermissions.permissions,
+  'news': NewsPermissions.permissions,
+  'notes': NotesPermissions.permissions,
+  'podcasts': PodcastsPermissions.permissions,
+  'qr': QrPermissions.permissions,
+  'support': SupportPermissions.permissions,
+  'weather': WeatherPermissions.permissions,
 };
-
 void registerClientPermissions() {
   permissionsRegistry.addAll(clientPermissions);
 }
