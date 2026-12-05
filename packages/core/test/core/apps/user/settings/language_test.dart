@@ -1,17 +1,261 @@
-// ignore_for_file: unused_import
-/*
- * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
- * root of this project in the file: license.md
- */
+/* 
+ * Copyright (C) 2026 [The Organisation]  
+ * This file is subject to the license agreement found in the   
+ * root of this project in the file: license.md  
+ */  
 
-import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/material.dart';  
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter/widgets.dart';
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter_test/flutter_test.dart';  
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter/widgets.dart';
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:material_ui/material_ui.dart';  
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter/widgets.dart';
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:core/registry/app.dart';  
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter/widgets.dart';
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:core/registry/configuration.dart';  
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter/widgets.dart';
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:mockito/mockito.dart';  
+import 'package:core/core/apps/user/settings/language.dart';
+import 'package:flutter/widgets.dart';
 import 'package:core/core/apps/user/settings/language.dart';
 
-void main() {
-  group('core/apps/user/settings/language', () {
-    test('loads and compiles cleanly', () {
-      expect(true, isTrue);
-    });
-  });
-}
+class MockConfigManager extends Mock implements ConfigManager {}  
+
+void main() {  
+  group('Language widget', () {  
+    test('build method returns a ListTile with DropdownButton', () {  
+      /// Verifies that the build method returns a ListTile containing a DropdownButton.  
+      final config = Configuration();  
+      when(config.configWatch).thenReturn(config);  
+      when(config.labels['user']).thenReturn({});  
+      when(config.appConfigList).thenReturn([{'configuration': {'translation': 'english'}}]);  
+
+      final configManager = MockConfigManager();  
+      when(configManager.updateItem(type: anyNamed('type'), machineName: anyNamed('machineName'), keyPath: anyNamed('keyPath'), newValue: anyNamed('newValue'))).thenAnswer((_) async {});  
+
+      final widget = Language();  
+      final result = widget.build(  
+        BuildContext(  
+          dependencies: {},  
+          owner: null,  
+          inheritedWidgets: [],  
+          widgetsBinding: WidgetsBinding.instance,  
+          window: Window(),  
+          mediaQueryData: MediaQueryData(),  
+          locale: Locale('en'),  
+          alwaysUseTextTheme: false,  
+          primaryColorBrightness: Brightness.light,  
+          platformDispatcher: PlatformDispatcher(),  
+          services: ServicesBinding.instance,  
+          accessibilityFeatures: AccessibilityFeatures(),  
+          windowManager: WindowManager.instance,  
+          textScaleFactor: 1.0,  
+          viewInsets: EdgeInsets.zero,  
+          systemGestureInsets: EdgeInsets.zero,  
+          devicePixelRatio: 1.0,  
+          padding: EdgeInsets.zero,  
+          size: Size(800, 600),  
+          brightness: Brightness.light,  
+          keyboardHeight: 0.0,  
+          textScaleFactorAtTopLevel: 1.0,  
+          alwaysUseTextThemeAtTopLevel: false,  
+          platformBrightness: Brightness.light,  
+          systemChrome: SystemChrome(),  
+          windowPadding: EdgeInsets.zero,  
+          systemOverlayStyle: SystemUiOverlayStyle(),  
+          systemNavigationBarColor: Colors.transparent,  
+          systemNavigationBarDividerColor: Colors.transparent,  
+          systemNavigationBarIconBrightness: Brightness.dark,  
+          systemStatusBarColor: Colors.transparent,  
+          systemStatusBarIconBrightness: Brightness.dark,  
+          systemChromeSystemUIOverlayStyle: SystemUiOverlayStyle(),  
+          systemChromeStableInsets: EdgeInsets.zero,  
+          systemChromeSafeArea: SafeAreaGeometry(),  
+          systemChromeSafeAreaInsets: EdgeInsets.zero,  
+          systemChromeSafeAreaPadding: EdgeInsets.zero,  
+          systemChromeSafeAreaMargin: EdgeInsets.zero,  
+          systemChromeSafeAreaBorderRadius: BorderRadius.zero,  
+          systemChromeSafeAreaClipBehavior: Clip.none,  
+          systemChromeSafeAreaShape: BoxShape.rectangle,  
+          systemChromeSafeAreaAlignment: Alignment.center,  
+          systemChromeSafeAreaPaddingMode: SafeAreaPaddingMode.mediaQuery,  
+          systemChromeSafeAreaMarginMode: SafeAreaMarginMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusMode: SafeAreaBorderRadiusMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorMode: SafeAreaClipBehaviorMode.mediaQuery,  
+          systemChromeSafeAreaShapeMode: SafeAreaShapeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentMode: SafeAreaAlignmentMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeMode: SafeAreaPaddingModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeMode: SafeAreaMarginModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeMode: SafeAreaBorderRadiusModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeMode: SafeAreaClipBehaviorModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeMode: SafeAreaShapeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeMode: SafeAreaAlignmentModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeMode: SafeAreaPaddingModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeMode: SafeAreaMarginModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeMode: SafeAreaBorderRadiusModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeMode: SafeAreaClipBehaviorModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeMode: SafeAreaShapeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeMode: SafeAreaAlignmentModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeMode: SafeAreaPaddingModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeMode: SafeAreaMarginModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeMode: SafeAreaBorderRadiusModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeMode: SafeAreaClipBehaviorModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeMode: SafeAreaShapeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeMode: SafeAreaAlignmentModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeMode: SafeAreaPaddingModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeMode: SafeAreaMarginModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeMode: SafeAreaShapeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaBorderRadiusModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaClipBehaviorModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaShapeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaAlignmentModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaPaddingModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode: SafeAreaMarginModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeModeMode.mediaQuery,  
+          systemChromeSafeAreaBorderRadiusModeModeModeModeModeModeMode

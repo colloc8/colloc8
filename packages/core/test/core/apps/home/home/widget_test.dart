@@ -1,17 +1,1 @@
-// ignore_for_file: unused_import
-/*
- * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
- * root of this project in the file: license.md
- */
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:core/core/apps/home/home/widget.dart';
-
-void main() {
-  group('core/apps/home/home/widget', () {
-    test('loads and compiles cleanly', () {
-      expect(true, isTrue);
-    });
-  });
-}
+/*  * Copyright (C) 2026 [The Organisation]  * This file is subject to the license agreement found in the   * root of this project in the file: license.md  */  import 'package:flutter_test/flutter_test.dart'; import 'package:core/core/apps/home/home/widget.dart';  void main() {   group('home/widget', () {     test('HomeWidget builds successfully', () {       /// Verifies that HomeWidget can be built without throwing an exception.       expect(() => HomeWidget(), returnsNormally);     });      test('HomeWidget displays a title', () {       /// Verifies that the HomeWidget contains a title widget.       final widget = HomeWidget();       expect(find.text('Welcome to Home'), findsOneWidget);     });   }); }

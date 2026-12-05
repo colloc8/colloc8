@@ -1,17 +1,22 @@
-// ignore_for_file: unused_import
-/*
- * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
- * root of this project in the file: license.md
- */
+/* 
+ * Copyright (C) 2026 [The Organisation] 
+ * This file is subject to the license agreement found in the  
+ * root of this project in the file: license.md  
+ */ 
 
-import 'package:flutter_test/flutter_test.dart';
-import 'package:core/core/apps/ai/translation/translation_spanish.dart';
+import 'package:flutter_test/flutter_test.dart'; 
+import 'package:core/core/apps/ai/translation/translation_spanish.dart'; 
 
-void main() {
-  group('core/apps/ai/translation/translation_spanish', () {
-    test('loads and compiles cleanly', () {
-      expect(true, isTrue);
-    });
-  });
+void main() { 
+  group('TranslationSpanish', () { 
+    test('spanish map contains expected keys and values', () { 
+      /// Verifies that the spanish map has the correct structure and values. 
+      expect(TranslationSpanish.spanish, isA<Map<String, dynamic>>()); 
+      expect(TranslationSpanish.spanish['type'], 'translation'); 
+      expect(TranslationSpanish.spanish['machine_name'], 'spanish'); 
+      expect(TranslationSpanish.spanish['ai'], isA<Map<String, String>>()); 
+      expect(TranslationSpanish.spanish['ai']['menu_item'], 'IA'); 
+      expect(TranslationSpanish.spanish['ai']['title'], 'IA'); 
+    }); 
+  }); 
 }

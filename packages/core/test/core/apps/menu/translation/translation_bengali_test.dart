@@ -1,17 +1,1 @@
-// ignore_for_file: unused_import
-/*
- * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
- * root of this project in the file: license.md
- */
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:core/core/apps/menu/translation/translation_bengali.dart';
-
-void main() {
-  group('core/apps/menu/translation/translation_bengali', () {
-    test('loads and compiles cleanly', () {
-      expect(true, isTrue);
-    });
-  });
-}
+/*  * Copyright (C) 2026 [The Organisation]  * This file is subject to the license agreement found in the   * root of this project in the file: license.md  */  import 'package:flutter_test/flutter_test.dart'; import 'package:core/apps/menu/translation/translation_bengali.dart';  void main() {   group('TranslationBengali', () {     test('bengali map contains expected keys and values', () {       /// Verifies the bengali map has the correct structure and content.       final bengaliMap = TranslationBengali.bengali;       expect(bengaliMap['type'], 'translation');       expect(bengaliMap['machine_name'], 'bengali');       expect(bengaliMap['menu'], isA<Map<String, dynamic>>());       expect(bengaliMap['menu']['main_menu'], isA<Map<String, String>>());       expect(bengaliMap['menu']['main_menu']['title'], 'প্রধান মেনু');     });   }); }

@@ -1,17 +1,1 @@
-// ignore_for_file: unused_import
-/*
- * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
- * root of this project in the file: license.md
- */
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:core/core/apps/sync/translation/translation_hindi.dart';
-
-void main() {
-  group('core/apps/sync/translation/translation_hindi', () {
-    test('loads and compiles cleanly', () {
-      expect(true, isTrue);
-    });
-  });
-}
+/*  * Copyright (C) 2026 [The Organisation]  * This file is subject to the license agreement found in the   * root of this project in the file: license.md  */  import 'package:flutter_test/flutter_test.dart'; import 'package:core/core/apps/sync/translation/translation_hindi.dart';  void main() {   group('TranslationHindi', () {     test('hindi map contains expected keys and values', () {       /// Verifies the hindi map has the correct structure and content.       final translation = TranslationHindi.hindi;       expect(translation['type'], 'translation');       expect(translation['machine_name'], 'hindi');       expect(translation['sync']['menu_item'], 'सिंक');       expect(translation['sync']['title'], 'सिंक');     });   }); }

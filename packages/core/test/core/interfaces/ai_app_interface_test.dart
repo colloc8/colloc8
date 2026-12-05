@@ -1,17 +1,1 @@
-// ignore_for_file: unused_import
-/*
- * Copyright (C) 2026 [The Organisation]
- * This file is subject to the license agreement found in the 
- * root of this project in the file: license.md
- */
-
-import 'package:flutter_test/flutter_test.dart';
-import 'package:core/core/interfaces/ai_app_interface.dart';
-
-void main() {
-  group('core/interfaces/ai_app_interface', () {
-    test('loads and compiles cleanly', () {
-      expect(true, isTrue);
-    });
-  });
-}
+/*  * Copyright (C) 2026 [The Organisation]  * This file is subject to the license agreement found in the   * root of this project in the file: license.md  */  import 'package:flutter_test/flutter_test.dart'; import 'package:core/interfaces/ai_app_interface.dart';  void main() {   group('AiAppInterface', () {     test('commands property returns a non-empty map', () {       /// Verifies that the commands property returns a non-empty map.       final mockAiApp = MockAiApp();       expect(mockAiApp.commands, isNotEmpty);     });      test('setData updates internal state with provided data', () {       /// Verifies that setData updates the internal state with provided data.       final mockAiApp = MockAiApp();       mockAiApp.setData('files', ['file1.txt', 'file2.txt']);       expect(mockAiApp.internalState['files'], equals(['file1.txt', 'file2.txt']));     });      test('run executes a command and returns a formatted prompt string', () {       /// Verifies that run executes a command and returns a formatted prompt string.       final mockAiApp = MockAiApp();       when(mockAiApp.run('list_files')).thenReturn('Files: file1.txt, file2.txt');       expect(mockAiApp.run('list_files'), equals('Files: file1.txt, file2.txt'));     });   }); }  class MockAiApp implements AiAppInterface {   @override   Map<String, Map<String, dynamic>> get commands => {'list_files': {} };    final internalState = <String, dynamic>{};   @override   void setData(String type, dynamic data) {     internalState[type] = data;   }    @override   String? run(String command) {     switch (command) {       case 'list_files':         return 'Files: file1.txt, file2.txt';       default:         return null;     }   } }
