@@ -6,6 +6,13 @@ set +a
 
 PROJECT_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 BUILD_DIR="$PROJECT_ROOT/compiled/snap"
+FLUTTER_BUNDLE="$PROJECT_ROOT/build/linux/x64/release/bundle"
+
+# Copy Flutter bundle to snap source directory
+mkdir -p "$BUILD_DIR/build"
+cp "$FLUTTER_BUNDLE/$APP_NAME" "$BUILD_DIR/build/bin/"
+cp -r "$FLUTTER_BUNDLE/data" "$BUILD_DIR/build/data/"
+cp -r "$FLUTTER_BUNDLE/lib" "$BUILD_DIR/build/lib/"
 
 mkdir -p "$BUILD_DIR/snap"
 
@@ -34,6 +41,6 @@ parts:
       - data/
 SNAP_EOF
 
-cd "$BUILD_DIR"
-snapcraft --devel --use-lxd=false
+cd "$BUILD_DIR/snap"
+snapcraft pack --build-for amd64
 echo "Snap built: $(ls *.snap 2>/dev/null)"
