@@ -45,5 +45,6 @@ cat > "$BUILD_DIR/manifest.json" <<MAN_EOF
 }
 MAN_EOF
 
-flatpak-builder --force-clean "$BUILD_DIR/app" "$BUILD_DIR/manifest.json"
-echo "Flatpak built: $BUILD_DIR/app/"
+# Build, create a repo, and install in one step
+flatpak-builder --force-clean --repo="$BUILD_DIR/repo" --user --install "$BUILD_DIR/app" "$BUILD_DIR/manifest.json"
+echo "Flatpak built and installed: $BUILD_DIR/app/"
