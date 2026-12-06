@@ -4,7 +4,7 @@ set -a
 source "$(dirname "$0")/../../../.env"
 set +a
 
-PKG_DIR="./compiled/deb/${APP_NAME}"
+PKG_DIR="./compiled/deb/deb/${APP_NAME}"
 rm -rf "$PKG_DIR"
 mkdir -p "$PKG_DIR/DEBIAN"
 mkdir -p "$PKG_DIR/usr/bin"
@@ -47,5 +47,5 @@ Maintainer: ${APP_ORG}
 Description: ${APP_NAME} application
 CTRL_EOF
 
-dpkg-deb --build --root-owner-group "$PKG_DIR" "./compiled/${APP_NAME}_1.0.0_amd64.deb"
+dpkg-deb --build --root-owner-group "$PKG_DIR" "./compiled/deb/${APP_NAME}_1.0.0_amd64.deb"
 echo "DEB built: ./compiled/${APP_NAME}_1.0.0_amd64.deb"

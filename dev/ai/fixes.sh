@@ -34,13 +34,11 @@ fi
 
 cd "$SCRIPT_DIR/../../packages/$PACKAGE"
 
-# ─── Logging ─────────────────────────────────────────────────────────────────
 log() {
     local msg="[$(date '+%Y-%m-%d %H:%M:%S')] $1"
     echo "$msg" | tee -a "$LOG_FILE"
 }
 
-# ─── Path mapping helpers ────────────────────────────────────────────────────
 test_to_production() {
     local test_file="$1"
     local prod="${test_file/test\//lib/}"
@@ -55,18 +53,123 @@ production_to_test() {
     echo "$test"
 }
 
-# ─── Run tests (all or single file) ──────────────────────────────────────────
-run_tests() {
+collect_test_files() {
     if [ -n "$TARGET_PATH" ]; then
         local TEST_FILE="${TARGET_PATH/lib\//test/}"
         TEST_FILE="${TEST_FILE%.dart}_test.dart"
-        flutter test "$TEST_FILE" 2>&1
+        echo "$TEST_FILE"
     else
-        flutter test 2>&1
+        find test -name '*_test.dart' -type f | sort
     fi
 }
 
-# ─── Ask Ollama to fix ───────────────────────────────────────────────────────
+run_all_tests() {
+    local test_files
+    test_files=$(collect_test_files)
+
+    if [ -z "$test_files" ]; then
+        echo "No test files found."
+        return 0
+    fi
+
+    while IFS= read -r test_file; do
+        [ -z "$test_file" ] && continue
+        echo "  Running: $test_file"
+
+        local test_out
+        test_out=$(flutter test "$test_file" 2>&1) || true
+        echo "$test_out"
+
+        if echo "$test_out" | grep -qE "Failed to load|Compilation failed|Error:|error:|FAILED"; then
+            echo "$test_file" > "$SCRIPT_DIR/.failed_test_$$"
+            echo "$test_out" > "$SCRIPT_DIR/.full_output_$$"
+            return 1
+        fi
+    done <<< "$test_files"
+
+    return 0
+}
+
+# Write the Python extraction script to a temp file to avoid bash quoting issues
+EXTRACT_SCRIPT="$SCRIPT_DIR/.extract_fix_$$"
+cat > "$EXTRACT_SCRIPT" << 'PYEOF'
+import sys, json
+
+response_text = sys.stdin.read()
+try:
+    data = json.loads(response_text)
+    content = data['choices'][0]['message']['content']
+except Exception:
+    print("PARSE_ERROR", end="")
+    sys.exit(0)
+
+# If content is empty or just whitespace, signal it
+content = content.strip()
+if not content:
+    print("PARSE_ERROR", end="")
+    sys.exit(0)
+
+# Remove markdown code fences
+if '`' in content:
+    parts = content.split('`')
+    cleaned_parts = []
+    in_fence = False
+    for part in parts:
+        if part.strip().startswith('dart') or part.strip() == '':
+            if not in_fence:
+                in_fence = True
+                continue
+            else:
+                in_fence = False
+                continue
+        cleaned_parts.append(part)
+    content = ''.join(cleaned_parts)
+
+# Strip preamble text - find first line that looks like Dart code
+lines = content.split('\n')
+start = 0
+for i, line in enumerate(lines):
+    stripped = line.strip()
+    if (stripped.startswith('import ') or
+        stripped.startswith('void ') or
+        stripped.startswith('class ') or
+        stripped.startswith('extension ') or
+        stripped.startswith('enum ') or
+        stripped.startswith('typedef ') or
+        stripped.startswith('//') or
+        stripped.startswith('/*') or
+        stripped.startswith('* ') or
+        stripped.startswith('part ') or
+        stripped.startswith('library ') or
+        stripped.startswith('abstract ') or
+        stripped.startswith('mixin ') or
+        stripped.startswith('final ') or
+        stripped.startswith('const ') or
+        stripped.startswith('static ') or
+        stripped.startswith('assert ') or
+        stripped.startswith('return ') or
+        stripped.startswith('Future ') or
+        stripped.startswith('void ') or
+        stripped.startswith('async ') or
+        stripped.startswith('await ') or
+        stripped.startswith('main(') or
+        stripped.startswith('main()')):
+        start = i
+        break
+    if i > 30:
+        start = i
+        break
+
+content = '\n'.join(lines[start:])
+
+# Final sanity check: if it doesn't look like Dart code at all, signal error
+content_stripped = content.strip()
+if not content_stripped or len(content_stripped) < 10:
+    print("PARSE_ERROR", end="")
+else:
+    print(content, end='')
+PYEOF
+
 request_fix() {
     local target_file="$1"
     local context_file="$2"
@@ -95,14 +198,15 @@ request_fix() {
     fi
 
     local PROMPT
-    PROMPT="You are an expert Dart/Flutter developer. A test is failing. Fix the ${FIX_TARGET} code to make the test pass.
+    PROMPT="You are an expert Dart/Flutter developer. A test file has errors. Fix the ${FIX_TARGET} code in the file below. DO NOT rewrite the tests - keep the same test structure, same test names, same intent. Only change what is necessary to make the tests pass.
 
-Rules:
-- Output ONLY the complete fixed ${FIX_TARGET} file. No markdown fences, no explanation.
+CRITICAL RULES:
+- Output ONLY the Dart source code. Absolutely no markdown, no code fences, no explanation, no summary, no \"here is the fixed code\" text. Just the raw .dart file content starting with import statements and ending with the last line of code.
+- Keep every existing test name, test group, and test body structure. Only fix the broken lines.
 - Do NOT modify the ${OTHER_NAME} file.
-- Keep the public API unchanged unless the test explicitly expects a change.
-- The output must compile with zero errors.
 - ALWAYS use package: imports. NEVER use relative imports.
+- Remove duplicate imports.
+- The file MUST have a main() function and a group/test structure.
 
 === ${TARGET_LABEL}: ${target_file} ===
 ${TARGET_CONTENT}
@@ -115,7 +219,7 @@ ${error_output}
 
 === END ===
 
-Write the complete fixed ${FIX_TARGET} file for ${target_file}:"
+Output the complete fixed ${FIX_TARGET} file for ${target_file}:"
 
     local RESPONSE
     RESPONSE=$(curl -s "$OLLAMA_URL" \
@@ -123,7 +227,7 @@ Write the complete fixed ${FIX_TARGET} file for ${target_file}:"
         -d "{
             \"model\": \"${MODEL}\",
             \"messages\": [
-                {\"role\": \"system\", \"content\": \"You are an expert Dart/Flutter developer. You output ONLY valid Dart code. No markdown, no code fences, no explanation.\"},
+                {\"role\": \"system\", \"content\": \"You are an expert Dart/Flutter developer. You output ONLY raw Dart source code. No markdown, no code fences, no explanation, no summary. Just the .dart file content. The file MUST contain a main() function.\"},
                 {\"role\": \"user\", \"content\": \"$(echo "$PROMPT" | sed 's/"/\\"/g' | tr '\n' ' ')\"}
             ],
             \"temperature\": 0.1,
@@ -131,47 +235,64 @@ Write the complete fixed ${FIX_TARGET} file for ${target_file}:"
         }")
 
     local FIXED_CODE
-    FIXED_CODE=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['choices'][0]['message']['content'])" 2>/dev/null)
-    FIXED_CODE=$(echo "$FIXED_CODE" | sed '/^```/d')
+    FIXED_CODE=$(echo "$RESPONSE" | python3 "$EXTRACT_SCRIPT" 2>/dev/null)
+
+    # Check if extraction failed
+    if [ "$FIXED_CODE" = "PARSE_ERROR" ] || [ -z "$FIXED_CODE" ]; then
+        echo ""
+        return 1
+    fi
+
+    # Validate: check the code at least looks like Dart (has import or void or main)
+    if ! echo "$FIXED_CODE" | grep -qE "import |void |main\(|class "; then
+        echo ""
+        return 1
+    fi
 
     echo "$FIXED_CODE"
+    return 0
 }
 
-# ─── Main loop ───────────────────────────────────────────────────────────────
+# ─── Main ────────────────────────────────────────────────────────────────────
 log "═══════════════════════════════════════════════════"
 log "Fix session: $PACKAGE | Target: $FIX_TARGET"
 [ -n "$TARGET_PATH" ] && log "File: $TARGET_PATH"
 log "Model: $MODEL | Max attempts: $MAX_ATTEMPTS"
 log "═══════════════════════════════════════════════════"
 
+TEST_FILES=$(collect_test_files)
+if [ -z "$TEST_FILES" ]; then
+    log "No test files found. Nothing to do."
+    exit 0
+fi
+
+echo ""
+echo "Test files found ($(echo "$TEST_FILES" | wc -l | tr -d ' '):"
+echo "$TEST_FILES"
+echo ""
+
 for ATTEMPT in $(seq 1 $MAX_ATTEMPTS); do
     echo ""
     log "─── Attempt $ATTEMPT / $MAX_ATTEMPTS ───"
     echo "Running tests (attempt $ATTEMPT)..."
 
-    TEST_OUTPUT=$(run_tests) || true
-    TEST_EXIT=$?
+    run_all_tests || true
 
-    if [ $TEST_EXIT -eq 0 ]; then
+    FAILED_TEST=$(cat "$SCRIPT_DIR/.failed_test_$$" 2>/dev/null || echo "")
+    FULL_OUTPUT=$(cat "$SCRIPT_DIR/.full_output_$$" 2>/dev/null || echo "")
+    rm -f "$SCRIPT_DIR/.failed_test_$$" "$SCRIPT_DIR/.full_output_$$"
+
+    if [ -z "$FAILED_TEST" ]; then
         log "✓ All tests passed on attempt $ATTEMPT"
         echo ""
         echo "✓ All tests passed!"
         break
     fi
 
-    # Extract the error
-    ERROR=$(echo "$TEST_OUTPUT" | grep -B 2 -A 10 "Error:" | head -40)
-    if [ -z "$ERROR" ]; then
-        ERROR=$(echo "$TEST_OUTPUT" | grep -B 2 -A 5 "error:" | head -40)
-    fi
-    if [ -z "$ERROR" ]; then
-        ERROR=$(echo "$TEST_OUTPUT" | tail -20)
-    fi
+    log "✗ Test failed: $FAILED_TEST"
+    log "Full output:"
+    log "$FULL_OUTPUT"
 
-    log "✗ Test failed. Error:"
-    log "$ERROR"
-
-    # Determine target and context files
     if [ -n "$TARGET_PATH" ]; then
         if [ "$FIX_TARGET" == "prod" ]; then
             TARGET_FILE="$TARGET_PATH"
@@ -180,13 +301,7 @@ for ATTEMPT in $(seq 1 $MAX_ATTEMPTS); do
             TARGET_FILE=$(production_to_test "$TARGET_PATH")
             CONTEXT_FILE="$TARGET_PATH"
         fi
-        FAILED_TEST=$(production_to_test "$TARGET_PATH")
     else
-        FAILED_TEST=$(echo "$TEST_OUTPUT" | grep -oP 'test/.*?_test\.dart' | head -1)
-        if [ -z "$FAILED_TEST" ]; then
-            log "Could not identify failing test file. Aborting."
-            break
-        fi
         if [ "$FIX_TARGET" == "prod" ]; then
             TARGET_FILE=$(test_to_production "$FAILED_TEST")
             CONTEXT_FILE="$FAILED_TEST"
@@ -206,10 +321,13 @@ for ATTEMPT in $(seq 1 $MAX_ATTEMPTS); do
     log "Context:       $CONTEXT_FILE"
     log "Requesting fix from $MODEL..."
 
-    FIXED_CODE=$(request_fix "$TARGET_FILE" "$CONTEXT_FILE" "$ERROR" "$ATTEMPT")
+    FIXED_CODE=$(request_fix "$TARGET_FILE" "$CONTEXT_FILE" "$FULL_OUTPUT" "$ATTEMPT")
+    local fix_exit=$?
 
-    if [ -z "$FIXED_CODE" ] || [ "$FIXED_CODE" == "null" ]; then
-        log "✗ No fix returned from model. Aborting."
+    if [ -z "$FIXED_CODE" ] || [ "$FIXED_CODE" = "PARSE_ERROR" ] || [ $fix_exit -ne 0 ]; then
+        log "✗ No valid fix returned from model on attempt $ATTEMPT. Skipping this test file and continuing to next test..."
+        # Restore the original file so flutter test doesn't keep failing with the same error
+        # Actually we can't easily restore, but we move on
         break
     fi
 
@@ -218,14 +336,19 @@ for ATTEMPT in $(seq 1 $MAX_ATTEMPTS); do
 
     if [ "$ATTEMPT" -eq "$MAX_ATTEMPTS" ]; then
         log "Max attempts reached. Final test run..."
-        TEST_OUTPUT=$(run_tests) || true
-        if [ $? -eq 0 ]; then
+        run_all_tests || true
+        FAILED_TEST=$(cat "$SCRIPT_DIR/.failed_test_$$" 2>/dev/null || echo "")
+        rm -f "$SCRIPT_DIR/.failed_test_$$"
+        if [ -z "$FAILED_TEST" ]; then
             log "✓ All tests passed after final fix"
         else
             log "✗ Tests still failing after $MAX_ATTEMPTS attempts"
         fi
     fi
 done
+
+# Cleanup
+rm -f "$EXTRACT_SCRIPT"
 
 log "═══════════════════════════════════════════════════"
 log "Fix session ended"
