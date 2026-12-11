@@ -141,4 +141,6 @@ build/*
 
 packages/corp/
 packages/corp/*
+packages/addons/
+packages/addons/*
 i.sh

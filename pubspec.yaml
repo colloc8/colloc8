@@ -9,15 +9,18 @@ environment:
 workspace:
   - packages/core
   - packages/client
-  - packages/corp
+ # - packages/corp
+ # - packages/addons
 
 dependencies:
   core:
     path: packages/core
   client:
     path: packages/client
-  corp:
-    path: packages/corp
+ # corp:
+ #   path: packages/corp #
+ # addons:
+ #   path: packages/addons
   flutter:
     sdk: flutter
   archive: any
