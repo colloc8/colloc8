@@ -1,4 +1,4 @@
-# colloc8
+# Colloc8
 
 An Dart framework designed to help development teams build modular addons once and reuse them across multiple contexts wherever they are needed. With a built-in permission system at its core, colloc8 gives you granular control over how and where each addon operates—making it simple to share functionality across complex projects without duplicating code or compromising security.
 
@@ -49,10 +49,10 @@ dart test
 
 ## Contributing
 
-Contributions are welcome! Whether you are fixing a bug, improving documentation, or proposing a new feature:
+Contributions are welcome to core with tests! Whether you are fixing a bug, improving documentation, or proposing a new feature:
 1. Fork the repository
-2. Create your feature branch (git checkout -b feature/amazing-addon)
-3. Commit your changes (git commit -m 'Add amazing addon')
+2. Create your feature branch (git checkout -b add core bug)
+3. Commit your changes (git commit -m 'changes')
 4. Push to the branch (git push origin feature/amazing-addon)
 5. Open a Pull Request
 
