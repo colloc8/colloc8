@@ -139,6 +139,10 @@ windows/*
 build/
 build/*
 
+dist/
+dist/*
+.agent
+
 packages/corp/
 packages/corp/*
 packages/addons/
