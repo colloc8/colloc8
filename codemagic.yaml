@@ -20,5 +20,9 @@ workflows:
       - name: Build macOS release
         script: |
           flutter build macos --release
+            - name: Package app preserving symlinks
+        script: |
+          cd build/macos/Build/Products/Release
+          zip -ry app.zip *.app    
     artifacts:
       - build/macos/Build/Products/Release/*.app
