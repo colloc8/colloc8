@@ -6,9 +6,12 @@
 
 import 'package:client/client.dart';
 
-// import 'package:corp/corp.dart';
+//import 'package:corp/corp.dart';
+//import 'package:addons/addons.dart';
+//import 'flags.dart';
 
 void registerAllMenus() {
   registerClientMenus();
-  // registerCorpMenus();
+  // if (kCorp)   registerCorpMenus();
+  // if (kAddons) registerAddonsMenus();
 }
