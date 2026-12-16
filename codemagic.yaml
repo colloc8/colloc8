@@ -20,9 +20,12 @@ workflows:
       - name: Build macOS release
         script: |
           flutter build macos --release
-      - name: Package app preserving symlinks  
+      - name: Create DMG installer
         script: |
-          cd build/macos/Build/Products/Release
-          ditto -c -k --keepParent app.app app-release.zip    
+          mkdir -p build/dmg
+          cp -R build/macos/Build/Products/Release/*.app build/dmg/
+          ln -s /Applications build/dmg/Applications
+          hdiutil create -volname "Colloc8" -srcfolder build/dmg -ov -format UDZO build/macos/Build/Products/Release/Colloc8.dmg
     artifacts:
-      - build/macos/Build/Products/Release/*.app
+      - build/macos/Build/Products/Release/Colloc8.dmg
+
