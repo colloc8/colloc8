@@ -23,6 +23,6 @@ workflows:
       - name: Package app preserving symlinks  
         script: |
           cd build/macos/Build/Products/Release
-          zip -ry app.zip *.app    
+          ditto -c -k --keepParent app.app app-release.zip    
     artifacts:
       - build/macos/Build/Products/Release/*.app
