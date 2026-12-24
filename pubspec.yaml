@@ -38,7 +38,6 @@ dependencies:
       url: https://github.com/purencool/gpt_markdown.git
   intl: any
   http: any
-  llamadart: ^0.8.24
   mailer: any
   markdown: any
   path: any
